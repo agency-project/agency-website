@@ -26,7 +26,7 @@ export function SimpleHomepage() {
     <div ref={opening} className="simple-site">
       <a className="skip-link" href="#simple-main">Skip to content</a>
       <header ref={navigation} className="simple-nav">
-        <a className="simple-brand" href="?view=simple">
+        <a className="simple-brand" href="./">
           <svg viewBox="328 176 750 704" aria-hidden="true"><image href={logo} width="1442" height="1091" /></svg>
           Agency
         </a>

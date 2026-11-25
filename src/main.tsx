@@ -199,5 +199,5 @@ function App() {
 }
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>{new URLSearchParams(window.location.search).get('view') === 'simple' ? <SimpleHomepage /> : <App />}</StrictMode>,
+  <StrictMode>{isResearch ? <App /> : <SimpleHomepage />}</StrictMode>,
 )
