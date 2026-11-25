@@ -7,6 +7,7 @@ import docsIcon from './logos/docs-book.svg'
 import githubIcon from './logos/github-mark.svg'
 import './style.css'
 import { Homepage } from './Homepage'
+import { SimpleHomepage } from './SimpleHomepage'
 import { ResearchFooter, ResearchSections } from './ResearchSections'
 import { docs, paper, repository } from './research'
 
@@ -198,5 +199,5 @@ function App() {
 }
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode><App /></StrictMode>,
+  <StrictMode>{new URLSearchParams(window.location.search).get('view') === 'simple' ? <SimpleHomepage /> : <App />}</StrictMode>,
 )

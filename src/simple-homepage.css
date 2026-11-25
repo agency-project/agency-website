@@ -1,0 +1,110 @@
+.simple-site { background: var(--background); min-height: 100vh; color: var(--text); }
+.simple-site a { text-underline-offset: .25em; }
+.simple-site a:hover { color: var(--accent); }
+.simple-nav { max-width: 1160px; margin: auto; min-height: 88px; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.simple-brand { display: flex; align-items: center; gap: 10px; font-size: 27px; font-weight: 700; letter-spacing: -.05em; }
+.simple-brand svg { width: 34px; height: 34px; }
+.simple-nav nav { display: flex; gap: 28px; color: var(--muted); font-size: 15px; }
+.simple-site main { width: min(100% - 48px, 960px); margin: auto; }
+.simple-intro {
+  box-sizing: border-box;
+  min-height: calc(100svh - var(--navigation-height, 88px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(36px, 6svh, 64px) 0;
+}
+.simple-intro > * { flex-shrink: 0; }
+.simple-intro .simple-actions { margin-top: 0; }
+.simple-title { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.simple-title svg { width: 100px; height: 100px; }
+.simple-title h1 { font-size: clamp(64px, 8vw, 104px); letter-spacing: -.065em; font-weight: 700; line-height: 1; margin: 0; }
+.simple-intro h2 { font-size: clamp(25px, 3.5vw, 40px); font-weight: 500; line-height: 1.25; margin: 30px 0; letter-spacing: -.035em; }
+.simple-site em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: var(--accent); }
+.simple-intro > p { max-width: 700px; margin: 0 auto 35px; color: var(--muted); font-size: 19px; line-height: 1.8; }
+ .simple-step-title { font-size: 18px; font-weight: 600; margin: 28px 0 12px; }
+.simple-site .code-block { border: 1px solid #263247; border-radius: 8px; background: #0c1322; box-shadow: none; }
+.simple-site .code-toolbar { background: transparent; }
+.simple-site pre { padding: 22px; font-size: 14px; line-height: 1.8; overflow-x: auto; }
+.simple-actions { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; margin-top: 28px; font-size: 15px; }
+.simple-section { padding: 60px 0; scroll-margin-top: 30px; }
+.simple-section h2 { font-size: clamp(28px, 3.5vw, 38px); line-height: 1.2; font-weight: 600; letter-spacing: -.04em; margin: 0 0 22px; }
+.simple-section > p { max-width: 720px; font-size: 18px; line-height: 1.75; color: var(--muted); margin: 0 0 28px; }
+.simple-section figure { margin: 30px 0 0; }
+.simple-section figure img { width: 100%; height: auto; border-radius: 8px; }
+.simple-section figcaption, .simple-section .simple-note { color: var(--muted); font-size: 14px; line-height: 1.7; margin-top: 14px; }
+.simple-section a { color: #a6c8fa; }
+.simple-section .button-primary { color: #151015; margin-top: 16px; }
+.simple-architecture { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 25px 0; }
+.simple-architecture strong, .simple-architecture span { display: block; }
+.simple-architecture strong { font-size: 18px; }
+.simple-architecture div:nth-of-type(2) strong { color: var(--accent); }
+.simple-architecture div > span { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.simple-connection { color: #7aa9e8; text-align: center; font-size: 27px; }
+.simple-connection small { display: block; font-size: 11px; }
+.simple-capabilities { margin: 35px 0 0; }
+.simple-capabilities > div { display: grid; grid-template-columns: 160px 1fr; gap: 20px; padding: 17px 0; }
+.simple-capabilities dt { font-size: 21px; font-weight: 600; }
+.simple-capabilities dd { margin: 0; font-size: 17px; line-height: 1.7; color: var(--muted); }
+.simple-footer { max-width: 1024px; padding: 40px 32px; margin: 50px auto 0; display: flex; gap: 24px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+.simple-footer span { margin-right: auto; color: var(--text); font-weight: 700; }
+@media (max-width: 600px) {
+ .simple-nav { padding: 20px 24px; flex-wrap: wrap; }
+ .simple-nav nav { gap: 20px; flex-wrap: wrap; font-size: 14px; }
+ .simple-intro { padding-block: 36px; }
+ .simple-title { gap: 12px; }
+ .simple-title svg { width: 65px; height: 65px; }
+ .simple-intro > p { font-size: 17px; }
+ .simple-actions { gap: 16px; }
+ .simple-section { padding: 40px 0; }
+ .simple-architecture { flex-direction: column; align-items: flex-start; }
+ .simple-connection { transform: rotate(90deg); margin-left: 35px; }
+ .simple-connection small { display: none; }
+ .simple-capabilities > div { grid-template-columns: 1fr; gap: 8px; }
+}
+
+
+.simple-demo-section { width: min(1200px, calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
+.simple-section .simple-demo { margin: 0 auto; }
+.simple-demo img { display: block; width: 100%; height: auto; }
+.simple-features { max-width: 960px; margin: 56px auto 0; }
+@media (max-width: 600px) {
+ .simple-features { margin-top: 36px; }
+}
+.simple-features h2 { text-align: center; }
+.simple-features ul { display: block; max-width: 900px; list-style: disc; padding-left: 1.4em; margin: 0 auto; text-align: left; color: var(--text); }
+.simple-features li { padding-left: .15em; margin: 10px 0; font-size: 17px; line-height: 1.8; }
+.simple-features strong { color: var(--accent); font-weight: 700; }
+.simple-capability-showcase { width: min(1200px, calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
+.simple-capability-showcase .landing-shell { width: 100%; }
+.simple-capability-showcase .capability-heading h2 { font-size: clamp(28px, 3.5vw, 38px); font-weight: 600; line-height: 1.2; letter-spacing: -.04em; }
+.simple-capability-showcase .capability-copy { background: var(--background); }
+.simple-capability-showcase .capability-copy > p { color: var(--muted); font-size: 17px; line-height: 1.7; }
+.simple-capability-showcase .capability-copy h3 { font-size: clamp(28px, 3.5vw, 42px); }
+.simple-capability-showcase :is(.trace-panel, .context-panel, .context-bars) {
+ background: var(--background); border: 1px solid var(--edge); border-radius: 4px; box-shadow: none; color: var(--text);
+}
+.simple-capability-showcase .context-panel { padding: 24px; }
+.simple-capability-showcase .context-panel :is(.context-old, .context-new) { background: transparent; border-color: var(--edge); border-radius: 3px; color: var(--text); padding: 12px; }
+.simple-capability-showcase .context-panel mark { color: var(--accent); background: transparent; }
+.simple-capability-showcase .context-panel svg { stroke: var(--muted); }
+.simple-capability-showcase .context-bars { padding: 24px; }
+.simple-capability-showcase .context-bars strong { color: var(--text); }
+.simple-capability-showcase .capability-scenes::before { display: none; }.simple-architecture-section { width: min(1200px, calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
+.simple-architecture-section h2 { text-align: center; }
+.simple-architecture-image { display: block; }
+.simple-architecture-image img { display: block; width: 100%; height: auto; }
+.simple-architecture-image { background: var(--background); isolation: isolate; }
+.simple-architecture-image img { mix-blend-mode: lighten; }
+.simple-demo-section > .simple-guide-link { max-width: none; text-align: center; margin: 18px 0 0; font-size: 15px; }
+.simple-documentation-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px 32px; margin-top: 20px; font-size: 15px; }
+.simple-example-link { display: inline-block; margin-top: 16px; color: var(--muted); font-size: 15px; }
+.simple-doc-footer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 960px; gap: 32px; padding-block: 40px 60px; }
+.simple-doc-footer nav { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.simple-doc-footer h2 { color: var(--text); font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+.simple-nav nav { align-items: center; }
+.simple-github-link { display: inline-flex; align-items: center; justify-content: center; }
+.simple-github-link img { display: block; width: 24px; height: 24px; filter: brightness(0) invert(1); opacity: .8; }
+.simple-github-link:hover img, .simple-github-link:focus-visible img { opacity: 1; }
