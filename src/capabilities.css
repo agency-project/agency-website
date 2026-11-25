@@ -1,0 +1,29 @@
+.capabilities-band { padding-block: clamp(3rem, 7vw, 7rem); scroll-margin-top: 1rem; }
+.landing-shell { margin-inline: auto; }
+.capability-heading { display: block; margin-bottom: clamp(1.35rem, 3vw, 2.5rem); }
+.capability-scenes { display: grid; gap: clamp(1.8rem, 5.6vw, 5rem); }
+.capability-scenes article { display: grid; align-items: center; gap: .85rem clamp(1.5rem, 6vw, 4.5rem); }
+.capability-copy h3 { letter-spacing: -.045em; font-weight: 700; line-height: 1.1; }
+.capability-copy p { margin-top: .65rem; max-width: 38ch; }
+.capability-scenes .capability-monitor { grid-template-columns: minmax(0, .58fr) minmax(0, 1.42fr); gap: clamp(1rem, 4.2vw, 4rem); }
+.capability-scenes .capability-modify { grid-template-columns: minmax(0, 1.38fr) minmax(0, .62fr); gap: clamp(1rem, 5vw, 5rem); }
+.capability-modify .capability-copy { grid-column: 2; grid-row: 1; }
+.capability-modify figure { grid-column: 1; grid-row: 1; }
+.capability-scenes .capability-benchmark { grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr); }
+.trace-panel { padding: 0; overflow: hidden; }
+.trace-panel img { width: 100%; height: auto; display: block; }
+.trace-panel a { display: block; }
+.trace-panel a:focus-visible { outline-offset: -4px; }
+.context-panel { display: grid; grid-template-columns: minmax(0,1fr) clamp(1.3rem, 4vw, 3rem) minmax(0,1fr); gap: .5rem; align-items: stretch; }
+.context-panel div { display: grid; gap: .35rem; align-content: start; }
+.context-panel b { font-size: clamp(1rem, 1.65vw, 1.25rem); margin-bottom: .3rem; }
+.context-panel span { border: 1px solid var(--edge); font-size: clamp(.92rem, 1.3vw, 1.08rem); line-height: 1.5; }
+.context-panel svg { width: 100%; fill: none; stroke-width: 2; align-self: center; }
+.context-bars h4 { font-weight: 700; margin-bottom: .75rem; font-size: clamp(1.12rem, 1.95vw, 1.45rem); }
+.context-bars div { display: grid; grid-template-columns: 1fr auto; gap: .28rem .6rem; margin-bottom: .65rem; }
+.context-bars i { grid-column: 1 / -1; height: .7rem; border-radius: .5rem; background: #597caf; }
+.context-bars div + div i { width: 26.59%; background: var(--accent); }
+@media (max-width: 47rem) {
+ .capability-scenes .capability-monitor, .capability-scenes .capability-modify, .capability-scenes .capability-benchmark { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+ .capability-modify .capability-copy, .capability-modify figure { grid-column: auto; grid-row: auto; }
+}
