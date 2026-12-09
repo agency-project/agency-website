@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How Agency Cuts Agent Costs Without Touching the Harness | Agency</title>
+<meta name="description" content="Five harness-side plugins cut coding-agent cost by 23% on average, up to 35%, across Claude Code, Codex and a minimal harness, at 0.97 of baseline accuracy. An interactive walkthrough of the paper." />
+<meta property="og:title" content="How Agency Cuts Agent Costs Without Touching the Harness" />
+<meta property="og:description" content="Five harness-side plugins cut coding-agent cost by 23% on average, without modifying the harness, the model or the provider." />
+<meta property="og:type" content="article" />
+<link rel="stylesheet" href="/src/blog/blog.css" />
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+<header class="site-nav"><div class="in">
+<a class="brand" href="/"><svg viewBox="328 176 750 704" aria-hidden="true"><image href="/src/agency-logo.png" width="1442" height="1091" /></svg>Agency</a>
+<nav aria-label="Main navigation"><a class="x" href="https://agency-project.github.io/Agency/docs/getting-started.html">Get started</a><a href="https://agency-project.github.io/Agency/">Docs</a><a class="x" href="https://agency-project.github.io/Agency/docs/api/">API</a><a href="/blog/">Blog</a><a class="gh" href="https://github.com/agency-project/agency" aria-label="GitHub" title="GitHub"><img src="/src/logos/github-mark.svg" alt="" width="22" height="22" /></a></nav>
+</div></header>
+<main id="top">
+<div class="col">
+<p class="kicker"><a href="/blog/">Blog</a> · Research · <time datetime="2026-12-08">December 8, 2026</time></p>
+<h1>How Agency Cuts Agent Costs Without Touching the Harness</h1>
+<p class="by">Jongseok Park<sup>1</sup>, Jiaxiang Yu<sup>1</sup>, Eric Zhou<sup>2</sup>, Tony Hong<sup>3</sup>, Sunga Kim<sup>1</sup>, Yusuf Afifi<sup>1</sup>, Ian Wong<sup>1</sup>, Ion Stoica<sup>1</sup>, Alvin Cheung<sup>1</sup></p>
+<p class="aff"><sup>1</sup>UC Berkeley · <sup>2</sup>Northwestern University · <sup>3</sup>UIUC</p>
+<div class="links"><a class="primary" href="https://arxiv.org/abs/2611.12122">Read the paper ↗</a><a href="https://github.com/agency-project/agency">Code on GitHub</a><a href="#try">Try it</a></div>
+
+<p class="lead">On long agent sessions, most of the bill is the model re-reading context it has already seen. We built five cost optimizations as plugins for Agency, our open-source harness interposition platform. Across Claude Code, Codex and a minimal harness, they cut cost by 23% on average, and by up to 35% per model and harness pair. None of this modifies the harness, the model or the provider.</p>
+<div class="kpis" role="list">
+<div class="kpi" role="listitem"><b>0.77×</b><span>average cost vs. the unmodified harness</span></div>
+<div class="kpi" role="listitem"><b>0.65–0.85×</b><span>cost range across every model and harness pair</span></div>
+<div class="kpi" role="listitem"><b>0.97×</b><span>average task accuracy vs. baseline</span></div>
+</div>
+</div>
+
+<figure class="wide" id="f1">
+<div class="card">
+<p class="ftitle">Figure 1. Cost of the five techniques combined, relative to baseline</p>
+<p class="fsub">Averaged across Claude Code, Codex and Basic-full. Lower is cheaper; 1.00 is the unmodified run.</p>
+<div class="pills" role="group" aria-label="Figure 1 view"><button aria-pressed="true" data-v="task">By task and model</button><button aria-pressed="false" data-v="len">By run length</button></div>
+<div id="f1-task"><div class="scroll"><table class="hm" id="hm"></table></div><p class="tip" id="hmtip" aria-live="polite">Hover or tap a cell.</p></div>
+<div id="f1-len" hidden><div class="two"><div class="bars" id="lenCalls"></div><div class="bars" id="lenTok"></div></div></div>
+</div>
+<figcaption><b>Savings are largest where search is hardest and runs are longest.</b> OfficeQA Pro document retrieval with UUID file names in a deep tree falls to 0.51–0.66 of baseline cost; coding benchmarks land at 0.80–0.96. Source: paper Fig. 9 and Fig. 11 (left).</figcaption>
+</figure>
+
+<div class="col">
+<p>The full details are in our paper, <a href="https://arxiv.org/abs/2611.12122">System Optimizations for Cost-Efficient Agent Harnesses</a>. This post walks through why trimming agent context is subtle, how Agency rewrites it safely, and what each technique buys.</p>
+<nav class="toc scroll" aria-label="Sections"><a href="#money">Where the money goes</a><a href="#hard">Why it's harder than it looks</a><a href="#arch">How Agency sits in the loop</a><a href="#five">The five techniques</a><a href="#results">Results</a><a href="#limits">Limitations</a><a href="#try">Try it</a></nav>
+
+<h2 id="money">Where the money goes</h2>
+<p>An agent run is a loop of stateless LLM calls (turns), and every call re-sends the whole context. One call costs:</p>
+<div class="eq">C = p<sub>r</sub>R + p<sub>w</sub>W + p<sub>u</sub>U + p<sub>o</sub>O <i>(1)</i></div>
+<p>R, W, U and O are cache-read, cache-write, uncached-input and output tokens, and each p is that token type's price. A cached token costs 5–10% of a fresh one, but it is paid again on every call. As context grows, that re-reading takes over the bill.</p>
+</div>
+
+<figure class="wide" id="f2">
+<div class="card">
+<p class="ftitle">Figure 2. Where each call's cost goes, by context length</p>
+<p class="fsub">Share of LLM call cost.</p>
+<div class="pills" role="group" aria-label="Trace set"><button aria-pressed="true" data-s="bench">Our benchmark traces</button><button aria-pressed="false" data-s="pub">Public Claude Code and Codex traces</button></div>
+<div class="stk" id="stk"></div>
+<div class="legend"><span><i class="sw-r"></i>Cache read</span><span><i class="sw-w"></i>New input (cache write + uncached)</span><span><i class="sw-o"></i>Output</span></div>
+<p class="note">Source: paper Fig. 2. Where the paper leaves a small output share unlabelled (the two longest public bins), it is shown as the remainder.</p>
+</div>
+<figcaption><b>Cache reads grow from 13% to 53% of cost on our benchmarks, and from 30% to 73% on real sessions.</b> Benchmarks are 2–3× shorter than real sessions, so they understate the problem.</figcaption>
+</figure>
+
+<div class="col">
+<p>Profiling these traces turned up five patterns, one per technique:</p>
+<ol>
+<li><b>Context re-reads dominate</b>, as above.</li>
+<li><b>Every tool call is a full re-read.</b> At similar context sizes, runs with more tool calls cost 1.6–26× more.</li>
+<li><b>Most tool output goes unused.</b> The agent later refers to only 27% of tool-output tokens.</li>
+<li><b>Search eats turns.</b> <code>ls</code>, <code>find</code> and <code>grep</code> take about 43% of turns and 28% of cost on our benchmarks.</li>
+<li><b>Finished subtasks linger.</b> A linear context carries every finished, independent subtask into every later call.</li>
+</ol>
+<p>The harness matters too. Claude Code and Codex send 11–13K tokens of system prompt and tool schemas, and cost about twice as much as a minimal harness at similar accuracy. So we attacked these patterns at the harness layer, without forking any harness.</p>
+
+<h2 id="hard">Why cutting tokens is harder than it looks</h2>
+<p>Providers cache by prefix. Editing text that is already cached invalidates everything after the edit, and the next call pays to write it all again. If the removed text turns out to matter, the agent spends extra turns fetching it, each one a full re-read. A compression pays off only if its net saving is positive:</p>
+<div class="eq">S = p<sub>r</sub>NΔ − (p<sub>w</sub>L + C<sub>llm</sub>) − Σ<sub>j∈E</sub> C<sub>j</sub> <i>(2)</i></div>
+<p>Δ is the tokens removed, N the turns still to come, and L the tokens that must be cached again after the edit point. C<sub>llm</sub> is the cost of any LLM call used to compress, and E is the set of extra retrieval turns. Try it:</p>
+</div>
+
+<figure class="wide" id="f3">
+<div class="card">
+<p class="ftitle">Figure 3. Does this compaction pay for itself?</p>
+<p class="fsub">Equation 2 with the paper's Table 1 prices. C<sub>llm</sub> = 0, since none of Agency's techniques calls an LLM.</p>
+<div class="pills" role="group" aria-label="Model prices"><button aria-pressed="false" data-m="luna">GPT-6-Luna</button><button aria-pressed="true" data-m="sonnet">Sonnet 5.5</button><button aria-pressed="false" data-m="opus">Opus 5.5</button></div>
+<div class="calc">
+<div class="ctl">
+<label for="cX">Context size <output id="oX"></output><input type="range" id="cX" min="20" max="200" step="5" value="80"></label>
+<label for="cD">Tokens removed, Δ <output id="oD"></output><input type="range" id="cD" min="1" max="60" step="1" value="12"></label>
+<label for="cL">Cached tokens after the cut, L <output id="oL"></output><input type="range" id="cL" min="0" max="68" step="1" value="30"></label>
+<div class="presets" role="group" aria-label="Where the cut lands"><button class="btn" data-p="0">On arrival (L = 0)</button><button class="btn" data-p=".5">Mid-context</button><button class="btn" data-p="1">Near the start</button></div>
+<label for="cN">Turns still to come, N <output id="oN"></output><input type="range" id="cN" min="1" max="80" step="1" value="20"></label>
+<label for="cE">Extra retrieval turns, E <output id="oE"></output><input type="range" id="cE" min="0" max="4" step="1" value="0"></label>
+</div>
+<div>
+<div class="big" id="cS" aria-live="polite"></div>
+<p class="verdict" id="cV"></p>
+<div class="strip" aria-hidden="true"><span class="st-b" id="sB"></span><span class="st-d" id="sD"></span><span class="st-l" id="sL"></span></div>
+<div class="slab"><span>kept, still cached</span><span>removed (Δ)</span><span>re-written (L)</span></div>
+<div class="ledger">
+<span>Saved</span><div class="t" id="tS" style="background:var(--read)"></div><output id="vS"></output>
+<span>Re-write</span><div class="t" id="tW" style="background:var(--write)"></div><output id="vW"></output>
+<span>Extra turns</span><div class="t" id="tE" style="background:var(--out)"></div><output id="vE"></output>
+</div>
+<div class="fig"><svg id="cG" role="img" aria-label="Net saving against turns still to come"></svg></div>
+</div>
+</div>
+<p class="note">Assumes each extra turn re-reads the trimmed context and writes 2K tokens of re-fetched output. Prices per 1M tokens: Luna read $0.011, write $0.1375; Sonnet $0.11 and $2.75; Opus $0.22 and $5.50.</p>
+</div>
+<figcaption><b>Where the cut lands matters as much as how much it removes.</b> Writing to the cache costs 12.5× (Luna) to 25× (Claude) as much as reading it, so a cut deep in the context must be repaid by many future turns. Cut on arrival and it pays from the first turn. Three rules follow: compress early or before anything is cached; never pay an LLM to compress; and don't take fewer tokens or turns as proof of a lower bill.</figcaption>
+</figure>
+
+<div class="col">
+<h2 id="arch">How Agency sits between harness and model</h2>
+<p>Agency is a harness interposition platform, inspired by Valgrind. It captures a harness's LLM calls, tool calls and process activity without modifying the harness binary or the LLM backend. With <code>agency claude</code> or <code>agency codex</code>, the harness daemon starts the real CLI under a ptrace supervisor in your terminal. A small launch overlay (for example <code>ANTHROPIC_BASE_URL</code> for Claude Code) points its model traffic at Agency; see the <a href="https://github.com/agency-project/agency/blob/main/docs/guides/interactive-runtime.md">interactive runtime guide</a>.</p>
+</div>
+
+<figure class="wide" id="f4">
+<div class="card">
+<p class="ftitle">Figure 4. Where each technique plugs in</p>
+<p class="fsub">Pick a technique to light up the hooks it uses.</p>
+<div class="pills" role="group" aria-label="Technique" id="archPills"><button aria-pressed="true" data-t="all">All five</button><button aria-pressed="false" data-t="toc">Tool output compaction</button><button aria-pressed="false" data-t="gc">Context GC</button><button aria-pressed="false" data-t="ssm">Subtask stack machine</button><button aria-pressed="false" data-t="meta">Metadata search</button><button aria-pressed="false" data-t="batch">Batching</button></div>
+<div class="arch">
+<div class="box"><h4>Your terminal</h4><p><code>claude</code> or <code>codex</code>, unmodified, running under the harness daemon's ptrace supervisor.</p></div>
+<div class="arr" aria-hidden="true">→</div>
+<div class="box"><h4>Agency LLM handler (host)</h4><p>Translates each request into one shared format, logs it, and runs plugin hooks.</p>
+<div class="hooks"><span class="hook" data-h="start">Engine start</span><span class="hook" data-h="tool">Tool output</span><span class="hook" data-h="egress">LLM egress</span><span class="hook" data-h="ingress">LLM ingress</span><span class="hook" data-h="host">Host tool</span></div>
+<div class="store">Message store: content blocks keyed by SHA-256, plus patches that map a block's hash to its replacement.</div></div>
+<div class="arr" aria-hidden="true">→</div>
+<div class="box"><h4>Model provider</h4><p>The same API and model you chose. It sees a shorter request, never a different harness.</p></div>
+</div>
+<p class="archnote" id="archNote" aria-live="polite"></p>
+</div>
+<figcaption><b>Every technique is a plugin; none touches the harness.</b> Hooks as registered in the PR #114 plugins. LLM ingress (editing the response) is available, but none of the five uses it.</figcaption>
+</figure>
+
+<div class="col">
+<h3>Rewrite through patches, not edits</h3>
+<p>Agency's message store splits each request into content blocks keyed by their SHA-256 hash. A plugin never edits a request. It adds a <i>patch</i>: a mapping from an original block's hash to the blocks shown in its place, possibly none. The harness keeps sending its full, unmodified history, and Agency substitutes the patched blocks on every request.</p>
+<p>Because every later request gets the same patches, the rewritten prefix stays identical from call to call and stays cached. It changes only where a new patch lands. Originals stay in the log, and patches can be withdrawn (<a href="https://github.com/agency-project/agency/blob/main/docs/Message_Patches.md">message patches</a>). The figure below shows why that consistency matters.</p>
+</div>
+
+<figure class="wide" id="f5">
+<div class="card">
+<p class="ftitle">Figure 5. The prompt cache, call by call</p>
+<p class="fsub">Each row is one LLM call; each segment a block of its context. At call 5 a 12K-token file read is cut to a 0.5K stub.</p>
+<div class="pills" role="group" aria-label="Strategy"><button aria-pressed="false" data-c="none">No compaction</button><button aria-pressed="true" data-c="patch">Agency patch, same every call</button><button aria-pressed="false" data-c="rewrite">Re-summarize every call</button></div>
+<div class="ctl" style="max-width:360px"><label for="cC">Calls in the run <output id="oC"></output><input type="range" id="cC" min="6" max="30" step="1" value="20"></label></div>
+<div class="cmap" id="cmap" aria-hidden="true"></div>
+<div class="legend"><span><i class="sw-r"></i>Read from cache</span><span><i class="sw-w"></i>Written to cache</span><span><i style="outline:1.5px solid var(--text);background:transparent"></i>Patched block</span></div>
+<div class="tot" id="tot"></div>
+<p class="note">Illustration with Sonnet 5.5 prices: 4K system prompt, 1K task, one 12K file read, then 2K per tool output.</p>
+</div>
+<figcaption><b>A stable patch costs one re-write, then reads cheaply forever; a rewrite that changes every call never gets cached.</b> Over a short run the patch loses (slide to 6 calls); from 14 calls on, it wins. That is Equation 2 at work.</figcaption>
+</figure>
+
+<div class="col">
+<p>The interposition itself adds no measurable cost. On five SWE-bench Verified tasks run 100 times each with Claude Code and Haiku 5.5, Agency changed per-task cost by −1.50% (95% CI [−4.69%, +2.04%]).</p>
+
+<h2 id="five">The five techniques</h2>
+<p>Each technique is a plugin in <code>plugins/cost_optimization/</code>. Three shrink the context each call re-reads, and two cut the number of turns.</p>
+</div>
+
+<figure class="wide" id="f6">
+<div class="card">
+<p class="ftitle">Figure 6. The five techniques, one at a time</p>
+<p class="fsub">Small worked examples; the numbers under each come from the paper.</p>
+<div class="tabs pills" role="tablist" aria-label="Techniques" id="tabs"><button role="tab" aria-selected="true" aria-controls="p-toc" id="t-toc">1. Tool output compaction</button><button role="tab" aria-selected="false" aria-controls="p-gc" id="t-gc">2. Context GC</button><button role="tab" aria-selected="false" aria-controls="p-ssm" id="t-ssm">3. Subtask stack machine</button><button role="tab" aria-selected="false" aria-controls="p-meta" id="t-meta">4. Metadata search</button><button role="tab" aria-selected="false" aria-controls="p-batch" id="t-batch">5. Batching</button></div>
+
+<div class="panel on" role="tabpanel" id="p-toc" aria-labelledby="t-toc">
+<p><b>Compact output on arrival, before anything is cached.</b> The plugin rewrites each tool result before the model first sees it, so there is no cached copy to invalidate (L = 0). Rules are conservative and deterministic, such as stripping whitespace and trimming test logs. The notable one is the cross-output line pointer: runs of lines repeated from an earlier output become a pointer.</p>
+<div class="pills" role="group" aria-label="Output view"><button aria-pressed="false" data-o="raw">Raw output #5</button><button aria-pressed="true" data-o="cmp">What the model sees</button></div>
+<div class="demo"><pre id="tocOut"></pre></div>
+<p class="kv">In the paper: removes <b>about 14%</b> of tool-output tokens at <b>zero</b> compaction cost. The example is illustrative.</p>
+</div>
+
+<div class="panel" role="tabpanel" id="p-gc" aria-labelledby="t-gc" hidden>
+<p><b>Drop lines a cheap reuse model says won't be needed, but only when that pays.</b> Gradient-boosted trees score each line since the last compaction by how likely the agent is to come back for it, using features such as its age and how often it has been referenced. Lines under the threshold τ go, and the cut is applied only if Equation 2 comes out positive.</p>
+<div class="ctl" style="max-width:360px"><label for="cT">Threshold τ <output id="oT"></output><input type="range" id="cT" min="0" max="0.7" step="0.05" value="0.3"></label></div>
+<div class="demo" id="gcList"></div>
+<p class="kv" id="gcSum"></p>
+<p class="kv">In the paper (τ = 0.3): <b>about 47%</b> of the window's tokens per compaction, usually after <b>6–8 turns</b>. Code name: <code>mechanical_compaction</code>. Reuse probabilities above are illustrative.</p>
+</div>
+
+<div class="panel" role="tabpanel" id="p-ssm" aria-labelledby="t-ssm" hidden>
+<p><b>Treat the context as a stack and pop finished subtasks.</b> Each turn is labeled by its tool calls, and neighbouring turns of the same kind form segments. Once T = 6 segments have closed, every turn since the last compaction, except the open segment, becomes one rule-written summary: the commands run, edits up to 300 characters, and the last test's result lines.</p>
+<div class="demo"><div class="turns" id="ssmTurns"></div></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="ssmGo">Pop the finished subtask</button><span class="kv" id="ssmSum"></span></div>
+<div class="legend" id="ssmLeg"></div>
+<p class="kv" style="margin-top:10px">In the paper: <b>about 91%</b> of the tokens in the turns it covers, but it fires only <b>about once every 20 turns</b>, so long runs benefit most. The turn sequence is illustrative.</p>
+</div>
+
+<div class="panel" role="tabpanel" id="p-meta" aria-labelledby="t-meta" hidden>
+<p><b>Replace a chain of <code>ls</code>, <code>find</code> and <code>grep</code> calls with one SQL query.</b> At the start of the run the plugin builds an in-memory SQLite index of the workspace: a <code>files</code> table (path, language, line count) and a <code>definitions</code> table of Python and Go classes, functions and methods with their line ranges. The model gets one host tool, <code>query_code_index</code>, and the index is refreshed after every tool call.</p>
+<div class="pills" role="group" aria-label="Search mode"><button aria-pressed="false" data-q="shell">Without the index</button><button aria-pressed="true" data-q="sql">With the index</button></div>
+<div class="demo"><div class="calls" id="metaCalls"></div></div>
+<p class="kv">In the paper, with an extractor that also indexes document sections: search calls fell by <b>up to 80%</b> on OfficeQA Pro, and agents reached their target file in <b>5.6 turns instead of 8.1</b>. Coding agents rarely needed it (0.2 lookups per run against 4.8 on OfficeQA).</p>
+</div>
+
+<div class="panel" role="tabpanel" id="p-batch" aria-labelledby="t-batch" hidden>
+<p><b>Ask for batching once, up front.</b> Independent tool calls issued together cost one context re-read instead of several. Forcing batches in the harness, or nudging after each call, was unreliable on smaller models. What worked was a short block of calling rules patched onto the first user message, so the prefix stays identical on every later call.</p>
+<div class="pills" role="group" aria-label="Batching"><button aria-pressed="false" data-b="seq">One call per turn</button><button aria-pressed="true" data-b="bat">Batched</button></div>
+<div class="demo"><div class="calls" id="batCalls"></div></div>
+<p class="kv">In the paper: <b>up to 30% fewer turns</b>, with 1.8 batched calls per turn. But see the ablation: on its own with GPT-6-Luna it cut steps 19% and still raised cost 2%.</p>
+</div>
+</div>
+</figure>
+
+<div class="col">
+<h2 id="results">Results</h2>
+<p>We tested the five techniques together on three harnesses (Claude Code, Codex and the minimal Basic-full) and four models (GPT-6-Luna, GPT-6.1-Sol, Sonnet 5.5 and Opus 5.5). The tasks were 100 coding tasks and 100 OfficeQA Pro document-retrieval tasks. The baseline is the same harness, unmodified.</p>
+<p>Cost fell to 0.77 of baseline on average, with accuracy at 0.97. Every model and harness pair got cheaper, with cost ratios from 0.65 to 0.85: Claude Code reached 0.81, Codex 0.75 and Basic-full 0.73. The larger models kept 0.97–0.99 of their accuracy. GPT-6-Luna dropped to 0.93, mostly on OfficeQA tasks, where it had trouble following the SQLite index instructions. Savings grow with run length (Figure 1): tasks with four or fewer tool calls ended at 0.94 of baseline, and those with 16 or more at 0.72.</p>
+<p>In one SWE-bench Pro run with Luna on Basic-full, the baseline context grew to 61.3K tokens over 92 calls. The compacted run, with three stack-machine pops on top of tool output compaction, ended at 16.3K and sent 2.6M prompt tokens in total against 4.0M.</p>
+<h3>Each technique on its own</h3>
+</div>
+
+<figure class="wide" id="f7">
+<div class="card">
+<p class="ftitle">Figure 7. Each technique in isolation</p>
+<p class="fsub">Basic-full with GPT-6-Luna, averaged per task. Metadata search on OfficeQA Pro; the rest on the 100 coding tasks.</p>
+<div class="pills" role="group" aria-label="Metric"><button aria-pressed="true" data-k="ratio">Cost ratio</button><button aria-pressed="false" data-k="cr">Cache reads</button><button aria-pressed="false" data-k="ni">New input</button><button aria-pressed="false" data-k="st">Steps</button></div>
+<div class="bars" id="abl"></div>
+<div class="legend" id="ablLeg"></div>
+<p class="note">Source: paper Table 4.</p>
+</div>
+<figcaption><b>Metadata search is the largest single win; batching is the cautionary tale.</b> The context techniques cut cache reads by 6%, 22% and 25%. The stack machine's summaries and re-fetches raised new input by 24%, but the cache-read saving still won. Batching removed 19% of steps, yet Luna made 11% more tool calls when asked to batch, new input rose 19% and cost rose 2%.</figcaption>
+</figure>
+
+<div class="col">
+<p>Fewer turns don't guarantee a lower bill, which is why we measure end-to-end cost, not proxies.</p>
+
+<h2 id="limits">Limitations</h2>
+<p>These are proof-of-concept techniques, and 23% is a starting point, not a ceiling.</p>
+<ul>
+<li><b>The savings depend on today's cache pricing.</b> If it changes, the trade-offs in Figure 3 move.</li>
+<li><b>Some techniques rely on model behavior.</b> Batching needs the model to follow an instruction, and the summaries need it to recover what it lost. Future models may behave differently.</li>
+<li><b>The harness is untouched, but the conversation isn't.</b> The model sees added prompt text and has some context removed.</li>
+<li><b>Not every task gets cheaper.</b> 17–29% of tasks cost more than baseline, depending on model and harness, likely short runs with little to remove.</li>
+<li><b>Our benchmarks are short,</b> 2–3× shorter than real sessions. We expect larger savings on real sessions, but haven't measured them yet.</li>
+</ul>
+<p>The lesson for harness and model builders: treat end-to-end agent cost as a first-class metric. Much of it is set by the harness, which has room to cut it.</p>
+
+<h2 id="try">Try it yourself</h2>
+<p>The interactive CLI (<code>agency claude</code>, <code>agency codex</code>) is on main, merged in <a href="https://github.com/agency-project/agency/pull/95">#95</a>. The five plugins are in <a href="https://github.com/agency-project/agency/pull/114">PR #114</a>, on the <code>js_park/policies_and_cost_optimization</code> branch. They attach through the <code>--pluginconfig.specs</code> setting, which goes before the CLI command:</p>
+<div class="cpwrap"><button class="btn copy" data-copy="cmd">Copy</button><pre id="cmd"><code>git clone https://github.com/agency-project/agency &amp;&amp; cd agency
+git checkout js_park/policies_and_cost_optimization        # PR #114
+uv sync --locked --python 3.12 --extra cost-optimization   # scikit-learn for context GC
+uv run agency install-harnesses claude_code codex
+export AGENCY_API_KEY_INPUT="your-api-key"
+
+uv run agency \
+  --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5 \
+  --pluginconfig.specs='[
+    "plugins.cost_optimization.tool_output_compaction:ToolOutputCompaction",
+    "plugins.cost_optimization.mechanical_compaction:MechanicalCompaction",
+    "plugins.cost_optimization.subtask_compaction:SubtaskCompaction",
+    {"name": "plugins.cost_optimization.filesystem_metadata_index:FilesystemMetadataIndex",
+     "options": {"root": "/path/to/your/project"}},
+    "plugins.cost_optimization.batched_tool_calls:BatchedToolCalls"
+  ]' \
+  --cwd /path/to/your/project \
+  claude</code></pre></div>
+<p>Swap <code>claude</code> for <code>codex</code> to use Codex. The metadata index defaults to <code>/workspace</code>, so set <code>root</code> to the same directory as <code>--cwd</code>; it skips trees with fewer than 50 indexable files. The trace analysis, the cost model and the full ablations are in the <a href="https://arxiv.org/abs/2611.12122">paper</a>.</p>
+
+<h2>Citation</h2>
+<div class="cpwrap"><button class="btn copy" data-copy="bib">Copy</button><pre id="bib"><code>@article{park2026agency,
+  title   = {System Optimizations for Cost-Efficient Agent Harnesses},
+  author  = {Park, Jongseok and Yu, Jiaxiang and Zhou, Eric and Hong, Tony and Kim, Sunga
+             and Afifi, Yusuf and Wong, Ian and Stoica, Ion and Cheung, Alvin},
+  journal = {arXiv preprint arXiv:2611.12122},
+  year    = {2026}
+}</code></pre></div>
+
+<h2>Getting in touch</h2>
+<p>Tell us what Agency saves on your sessions, or what you'd like it to do next, in an issue on <a href="https://github.com/agency-project/agency">GitHub</a>. If it's useful, give the repo a star.</p>
+</div>
+</main>
+<footer class="site-foot"><a href="/">Agency</a><a href="/blog/">Blog</a><a href="https://agency-project.github.io/Agency/">Docs</a><a href="https://arxiv.org/abs/2611.12122">Paper</a><a href="https://github.com/agency-project/agency">GitHub</a></footer>
+<script type="module" src="/src/blog/cost-optimizations.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bring Your Own Coding Agent, and Pay Less to Run It | Agency</title>
+<meta name="description" content="Run the Claude Code or Codex you already use through Agency, unchanged. And new plugins cut agent costs by 23% on average, up to 35%, with nearly the same accuracy." />
+<meta property="og:title" content="Agency: Bring Your Own Coding Agent, and Pay Less to Run It" />
+<meta property="og:description" content="Run Claude Code or Codex through Agency, unchanged, and cut agent costs by 23% on average." />
+<meta property="og:type" content="article" />
+<link rel="stylesheet" href="/src/blog/blog.css" />
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+<header class="site-nav"><div class="in">
+<a class="brand" href="/"><svg viewBox="328 176 750 704" aria-hidden="true"><image href="/src/agency-logo.png" width="1442" height="1091" /></svg>Agency</a>
+<nav aria-label="Main navigation"><a class="x" href="https://agency-project.github.io/Agency/docs/getting-started.html">Get started</a><a href="https://agency-project.github.io/Agency/">Docs</a><a class="x" href="https://agency-project.github.io/Agency/docs/api/">API</a><a href="/blog/">Blog</a><a class="gh" href="https://github.com/agency-project/agency" aria-label="GitHub" title="GitHub"><img src="/src/logos/github-mark.svg" alt="" width="22" height="22" /></a></nav>
+</div></header>
+<main id="top">
+<div class="col">
+<p class="kicker"><a href="/blog/">Blog</a> · News · <time datetime="2026-12-08">December 8, 2026</time></p>
+<h1>Bring your own coding agent, and <em>pay less to run it.</em></h1>
+<p class="lead">We have two pieces of Agency news. Starting today, you can run the Claude Code or Codex you already use through Agency, unchanged. And plugins from our new research, now in review, cut agent costs by 23% on average, and by up to 35%, with nearly the same accuracy.</p>
+<p><a href="https://github.com/agency-project/agency">Agency</a> is an open-source platform from the <a href="https://sky.cs.berkeley.edu/">UC Berkeley Sky Computing Lab</a> for running, debugging, profiling and controlling AI agents.</p>
+
+<h2>Your coding agent, unchanged</h2>
+<p>Put <code>agency</code> in front of the command and work as usual. Agency starts the official, unmodified CLI in your terminal and your project, and records what it does.</p>
+<ul>
+<li><b>Your setup still works.</b> Settings, <code>CLAUDE.md</code> files, MCP servers, saved conversations and permission prompts all behave as before. <code>agency claude --resume</code> picks up where you left off.</li>
+<li><b>Your project stays clean.</b> Agency adds no files to your project and keeps its own logs out of your terminal.</li>
+<li><b>You see every step.</b> A live dashboard at <code>http://127.0.0.1:7860</code> shows each model request and tool call as it happens, with latency and token use.</li>
+<li><b>You pick the model.</b> Run Claude Code or Codex on OpenAI, Anthropic, Amazon Bedrock or your own vLLM server.</li>
+</ul>
+<p><code>agency grok</code>, <code>agency kimi</code> and <code>agency opencode</code> work the same way. The feature is experimental and Linux-only for now.</p>
+
+<h2>Try it</h2>
+<p>You need Linux (x86-64), Python 3.12+, <a href="https://docs.astral.sh/uv/">uv</a> and an API key for your model provider. Agency uses that key instead of your Claude or ChatGPT sign-in.</p>
+<div class="cpwrap"><button class="btn copy" data-copy="cmd">Copy</button><pre id="cmd"><code>git clone https://github.com/agency-project/agency.git &amp;&amp; cd agency
+uv sync --locked --python 3.12
+uv run agency install-harnesses claude_code codex
+
+export AGENCY_API_KEY_INPUT="your-api-key"
+uv run agency --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5 claude</code></pre></div>
+<p>Swap the last word for <code>codex</code> to run Codex, and add your usual CLI flags after it. The <a href="https://github.com/agency-project/agency/blob/main/docs/guides/interactive-quickstart.md">interactive CLI tutorial</a> covers every option.</p>
+
+<h2>Cheaper agents, same model</h2>
+<p>For our paper, <a href="https://arxiv.org/abs/2611.12122">System Optimizations for Cost-Efficient Agent Harnesses</a>, we studied over 25,000 agent sessions. In long sessions, the biggest cost is re-reading: every model call re-sends the whole conversation, and that alone can reach 73% of the bill. Agents also use only about 27% of what their tools return, and spend about 43% of their turns looking for files.</p>
+<p>So we built five plugins that sit between the agent and the model:</p>
+<ul>
+<li><b>Trim tool output.</b> Long logs shrink to their failures and totals.</li>
+<li><b>Clear out stale context.</b> A small trained model drops old lines of the conversation the agent likely won't need, but only when that saves money.</li>
+<li><b>Fold away finished subtasks.</b> Completed work collapses into a short summary.</li>
+<li><b>Give the agent a map.</b> A searchable index of the project's code replaces several searches with one lookup. In our tests on large document collections, the same idea cut search calls by up to 80%.</li>
+<li><b>Do more per turn.</b> A short prompt nudges the agent to run independent tool calls together.</li>
+</ul>
+<p>We tested them on four models and three agents: Claude Code, Codex and a minimal agent we built for the study. Every combination got cheaper: 23% on average, and up to 35%. Accuracy stayed at 97% of the original on average, and we didn't fine-tune the model or modify the app.</p>
+</div>
+
+<figure class="wide">
+<div class="card">
+<p class="ftitle">Longer tasks save more</p>
+<p class="fsub">Cost with the five plugins, relative to the unmodified agent, by how many tokens the task originally used.</p>
+<div class="bars">
+<div class="row"><span>&lt; 100K tokens</span><div class="track"><div class="fill" style="width:93%">7% cheaper</div><div class="one" style="left:100%"></div></div></div>
+<div class="row"><span>100K–1M</span><div class="track"><div class="fill" style="width:76%">24% cheaper</div><div class="one" style="left:100%"></div></div></div>
+<div class="row"><span>&gt; 1M tokens</span><div class="track"><div class="fill" style="width:67%">33% cheaper</div><div class="one" style="left:100%"></div></div></div>
+<p class="blab">dashed line = the unmodified agent's cost</p>
+</div>
+</div>
+<figcaption><b>Real sessions run 2 to 3 times longer than our benchmark tasks,</b> so we expect everyday savings to be at least as large. We haven't measured that yet. Source: the paper, Fig. 11.</figcaption>
+</figure>
+
+<div class="col">
+<p>The plugins are under review in <a href="https://github.com/agency-project/agency/pull/114">PR #114</a>. Once merged, one setting turns them on in your <code>agency claude</code> and <code>agency codex</code> sessions. For how they work, with live figures, read <a href="/blog/cost-optimizations/">How Agency cuts agent costs without touching the harness</a>.</p>
+
+<h2>Getting in touch</h2>
+<p><code>agency claude</code> and <code>agency codex</code> are available today (merged in <a href="https://github.com/agency-project/agency/pull/95">#95</a>). Try them on your next task and tell us what works and what doesn't. Bug reports, feedback and pull requests are welcome; see <a href="https://github.com/agency-project/agency/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>. If you find Agency useful, star the <a href="https://github.com/agency-project/agency">GitHub repo</a> to follow along.</p>
+</div>
+</main>
+<footer class="site-foot"><a href="/">Agency</a><a href="/blog/">Blog</a><a href="https://agency-project.github.io/Agency/">Docs</a><a href="https://arxiv.org/abs/2611.12122">Paper</a><a href="https://github.com/agency-project/agency">GitHub</a></footer>
+<script type="module" src="/src/blog/copy.js"></script>
+</body>
+</html>
