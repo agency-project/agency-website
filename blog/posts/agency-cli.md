@@ -1,6 +1,6 @@
 # Agency Can Save You up to 35% of Your Token Bill
 
-[Agency](https://github.com/agency-project/agency) provides transparent monitoring and execution controls for agents. It runs on your machine and connects your harness to the model and to its tools. It can be **transparent**: it runs in the background of an interactive agent session, such as Claude Code or Codex; or **explicit**: you can define your agentic workflow using Agency's Python API.
+[Agency](https://github.com/agency-project/agency) provides transparent monitoring and execution controls for agents. It runs on your machine and connects your harness to the model and to its tools. You can use it in two modes: **Interactive Mode**, where Agency runs in the background of an unmodified harness, such as Claude Code or Codex, in your terminal; or **Agent Workflow Mode**, where you embed Agency in your own agentic workflow using its Python API.
 
 Based on Agency, we implemented five cost-optimization techniques that reduce end-to-end LLM costs by up to 35%, without changing the harness or the model you use. The details of these techniques are described in our paper, [System Optimizations for Cost-Efficient Agent Harnesses](https://arxiv.org/abs/2611.12122).
 
@@ -16,9 +16,9 @@ Cost drops on every model and task type, with larger reductions on retrieval tas
 
 *Fig. 9. Cost ratio of the combined techniques compared to baseline runs, per model and task, averaged across harnesses.*
 
-### Cost drops 20 to 30% per harness
+### Cost drops about 20 to 30% per harness
 
-Averaged across all tasks, cost drops 20 to 30% for each harness, and every model and harness pair costs less than its baseline. Overall, cost ratios range from 0.65 to 0.86 of the baselines.
+Averaged across all tasks, cost drops about 20 to 30% for each harness, and every model and harness pair costs less than its baseline. Overall, cost ratios range from 0.65 to 0.86 of the baselines.
 
 Accuracy relative to the baseline stays relatively constant, with accuracy ratios of 0.98 for Sol, 0.97 for Sonnet and 0.99 for Opus. Luna suffers from minor degradation in accuracy to 0.93, as it cannot properly use the filesystem metadata tables due to its limited instruction-following capability.
 
@@ -54,11 +54,11 @@ uv run agency --llmconfig.model=<YOUR_MODEL_NAME> --llmconfig.base_url=<YOUR_MOD
   --pluginconfig.server_enabled=true claude
 ```
 
-Swap `claude` for `codex` to run Codex. Agency also supports the OpenCode, Grok, Kimi and Antigravity CLI harnesses. Your settings, `CLAUDE.md`, MCP servers and `--resume` keep working, and Agency adds no files to your project. See the [interactive quickstart](https://github.com/agency-project/agency/blob/main/docs/guides/interactive-quickstart.md) for more.
+Swap `claude` for `codex`, `grok`, `kimi` or `opencode` to run those CLIs. Your settings, `CLAUDE.md`, MCP servers and `--resume` keep working, and Agency adds no files to your project. See the [interactive quickstart](https://github.com/agency-project/agency/blob/main/docs/guides/interactive-quickstart.md) for more.
 
 ### Using the Web UI
 
-Open the Agency Web UI at [localhost:7860](http://localhost:7860/) after launching. It shows the agent overview, traces, system metrics and the plugin menu. Enable the cost optimization plugins from the plugin menu, and turn each one on or off while your agent runs.
+Open the Agency Web UI at [localhost:7860](http://localhost:7860/) after launching. It shows the agent overview, traces, system metrics and the plugin menu. Enable the cost optimization plugins from the plugin menu, and turn each one on or off while your agent runs. When you turn on Metadata Assisted Search, set its `root` option to your project folder.
 
 ### Agent Workflow Mode (Python API)
 
@@ -66,7 +66,7 @@ To embed Agency in your own agent workflow instead, see [Agent Workflow Mode](ht
 
 ## How Agency saves
 
-Many agent executions hold onto unneeded context, accumulate redundant tool outputs, and spend model calls on work that could be more efficiently handled by the system. The five techniques are implemented within Agency's interposition layer:
+Many agent executions hold onto unneeded context, accumulate redundant tool outputs, and spend model calls on work that could be more efficiently handled by the system. The five techniques are implemented within Agency:
 
 | Technique | What it does |
 |---|---|
@@ -74,6 +74,6 @@ Many agent executions hold onto unneeded context, accumulate redundant tool outp
 | Context Garbage Collection | Predicts future usage of existing context and prunes useless content line by line. |
 | Subtask Stack Machine | Detects subtasks during agent execution and compacts each one when it finishes. |
 | Metadata Assisted Search | Creates filesystem metadata databases to reduce exploratory model calls. |
-| Tool-call batching | Groups independent tool calls into fewer turns. |
+| Tool-call batching | Prompts the model to make independent tool calls together in one turn. |
 
 Try Agency on your next task today and tell us how it works!
