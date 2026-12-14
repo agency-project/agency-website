@@ -287,10 +287,16 @@ def build_index(src, dst):
             sys.exit(f"{src}: under {first.strip()!r} the first line must be like: News · 2026-12-13")
         kind, date = meta.groups()
         day = datetime.date.fromisoformat(date)
-        summary = "".join(f"<p>{inline(x)}</p>" for x in paras[1:])
-        items.append(f'<li><a href="{html.escape(link.group(2))}"><span class="tag">{html.escape(kind)} · '
+        image = next((x for x in paras[1:] if re.fullmatch(r"!\[[^\]]*\]\([^)]+\)", x)), None)
+        summary = markdown.markdown("\n\n".join(x for x in paras[1:] if x is not image))
+        thumb = ""
+        if image:
+            alt, src_ = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", image).groups()
+            thumb = f'<img class="post-thumb" src="{html.escape(src_)}" alt="{html.escape(alt)}" loading="lazy">'
+        items.append(f'<li><a href="{html.escape(link.group(2))}"{' class="has-thumb"' if thumb else ''}>'
+                     f'<div class="post-text"><span class="tag">{html.escape(kind)} · '
                      f'<time datetime="{date}">{day:%B} {day.day}, {day.year}</time></span>'
-                     f'<h2>{inline(link.group(1))}</h2>{summary}</a></li>')
+                     f'<h2>{inline(link.group(1))}</h2>{summary}</div>{thumb}</a></li>')
     desc = html.escape(BeautifulSoup(inline(sub), "html.parser").get_text()) if sub else "Posts from the Agency team."
     sub_html = f"<p>{inline(sub)}</p>" if sub else ""
     nav = NAV.replace('<a href="/blog/">Blog</a>', '<a href="/blog/" aria-current="page">Blog</a>')

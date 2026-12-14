@@ -3,7 +3,8 @@ The blog's front page. Edit this file, then run scripts/build-blog.sh to regener
 
 The first "#" line is the page heading; *stars* make the italic part.
 An optional paragraph under it is the subtitle.
-Each post is a "##" link to the post, then a line "Kind · YYYY-MM-DD", then its summary.
+Each post is a "##" link to the post, then a line "Kind · YYYY-MM-DD", then its summary
+(paragraphs or a "-" list). An image on a line of its own shows beside the summary.
 Posts show in the order written here.
 -->
 
@@ -13,4 +14,7 @@ Posts show in the order written here.
 
 News · 2026-12-13
 
-Agency provides transparent monitoring and execution controls for agents. Its five cost-optimization techniques reduce end-to-end LLM costs by up to 35%, without changing the harness or the model you use.
+- Keep using your own coding agent, such as Claude Code or Codex.
+- Agency can save you up to 35% of your token bill.
+
+![Paper Figure 9: Cost ratio by model and task type](/blog/figures/fig9.png)
