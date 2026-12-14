@@ -1,11 +1,12 @@
 # Agency Can Save You up to 35% of Your Token Bill
 
-[Agency](https://github.com/agency-project/agency) provides transparent monitoring and execution controls for agents. It runs on your machine and connects your harness to the model and to its tools. It can run in the background of an interactive agent session, such as Claude Code or Codex, or be embedded in an agentic workflow through a Python API. Based on Agency, we implemented five cost-optimization techniques that reduce end-to-end LLM costs by up to 35%, without changing the harness or the model you use. The details of these techniques are described in our paper, [System Optimizations for Cost-Efficient Agent Harnesses](https://arxiv.org/abs/2611.12122).
-{: .lead }
+[Agency](https://github.com/agency-project/agency) provides transparent monitoring and execution controls for agents. It runs on your machine and connects your harness to the model and to its tools. It can be **transparent**: it runs in the background of an interactive agent session, such as Claude Code or Codex; or **explicit**: you can define your agentic workflow using Agency's Python API.
+
+Based on Agency, we implemented five cost-optimization techniques that reduce end-to-end LLM costs by up to 35%, without changing the harness or the model you use. The details of these techniques are described in our paper, [System Optimizations for Cost-Efficient Agent Harnesses](https://arxiv.org/abs/2611.12122).
 
 ## How much you can save
 
-We ran Claude Code, Codex and the Agency Native Harness (Agency's own lightweight harness, with 6 tools) with four models: GPT-6-Luna, GPT-6.1-Sol, Claude Sonnet-5.5 and Claude Opus-5.5. The tasks were 40 from SWE-Bench Verified, 40 from SWE-Bench Pro, 20 from TerminalBench 2, and 100 document retrieval tasks from OfficeQA. The figures below compare the cost of each run with the five techniques on against the same run without them (the baseline).
+We ran Claude Code, Codex and the Agency Native Harness (Agency's own lightweight harness, with minimal tools) with four models: GPT-6-Luna, GPT-6.1-Sol, Claude Sonnet-5.5 and Claude Opus-5.5. The tasks were 40 from SWE-Bench Verified, 40 from SWE-Bench Pro, 20 from TerminalBench 2, and 100 document retrieval tasks from OfficeQA. The figures below compare the cost of each run with the five techniques on against the same run without them (the baseline).
 
 ### Larger reductions on retrieval tasks with more file reading
 
@@ -17,7 +18,9 @@ Cost drops on every model and task type, with larger reductions on retrieval tas
 
 ### Cost drops 20 to 30% per harness
 
-Averaged across all tasks, cost drops 20 to 30% for each harness, and every model and harness pair costs less than its baseline: cost ratios are 0.65 to 0.86 of the baselines. Accuracy relative to the baseline stays relatively constant, with accuracy ratios of 0.98 for Sol, 0.97 for Sonnet and 0.99 for Opus. Luna suffers from minor degradation in accuracy to 0.93, as it cannot properly use the filesystem metadata tables due to its limited instruction-following capability.
+Averaged across all tasks, cost drops 20 to 30% for each harness, and every model and harness pair costs less than its baseline. Overall, cost ratios range from 0.65 to 0.86 of the baselines.
+
+Accuracy relative to the baseline stays relatively constant, with accuracy ratios of 0.98 for Sol, 0.97 for Sonnet and 0.99 for Opus. Luna suffers from minor degradation in accuracy to 0.93, as it cannot properly use the filesystem metadata tables due to its limited instruction-following capability.
 
 ![Paper Figure 8: Cost ratio per model and harness, averaged across tasks](figures/fig8.png)
 
@@ -29,9 +32,9 @@ Per task, about 80% of tasks cost less with these techniques. The median cost ra
 
 *Fig. 10. Per-task cost ratio distribution, per model and harness. Boxes span the quartiles, with the median as a line; whiskers span the 5th to 95th percentiles.*
 
-Real-world agent traces are 2 to 3× longer than these benchmark tasks, in both tokens and turns.
-
 ## Getting started
+
+### Installation
 
 You need Python 3.12+ on Linux, Git, [uv](https://docs.astral.sh/uv/getting-started/installation/), and an API key for your model provider.
 
@@ -39,34 +42,33 @@ You need Python 3.12+ on Linux, Git, [uv](https://docs.astral.sh/uv/getting-star
 git clone https://github.com/agency-project/agency.git && cd agency
 uv sync --locked --python 3.12 --extra cost-optimization
 uv run agency install-harnesses
-
-export AGENCY_API_KEY_INPUT="<YOUR_API_KEY>"
-uv run agency --llmconfig.model=<YOUR_MODEL_NAME> --llmconfig.base_url=<YOUR_MODEL_URL> \
-  --pluginconfig.server_enabled=true \
-  claude
 ```
 
-Swap `claude` for `codex` to run Codex. Agency is fully transparent: your settings, `CLAUDE.md`, MCP servers and `--resume` keep working, and Agency adds no files to your project. Details are in the [tutorial](https://github.com/agency-project/agency/blob/main/docs/guides/interactive-quickstart.md).
+### Interactive mode (unmodified harness TUI)
 
-Open the Agency Web UI at [localhost:7860](http://localhost:7860/). It shows the agent overview, traces, system metrics and the plugin menu. Enable the cost optimization plugins from the plugin menu, and turn each one on or off while your agent runs.
-
-To enable them from the command line instead, list them when you launch:
+Launch your harness wrapped in Agency. For Claude Code:
 
 ```bash
+export AGENCY_API_KEY_INPUT="<YOUR_API_KEY>"
 uv run agency --llmconfig.model=<YOUR_MODEL_NAME> --llmconfig.base_url=<YOUR_MODEL_URL> \
-  --pluginconfig.specs='[
-    "plugins.cost_optimization.tool_output_compaction:ToolOutputCompaction",
-    "plugins.cost_optimization.mechanical_compaction:MechanicalCompaction",
-    "plugins.cost_optimization.subtask_compaction:SubtaskCompaction",
-    {"name": "plugins.cost_optimization.filesystem_metadata_index:FilesystemMetadataIndex",
-     "options": {"root": "/path/to/your/project"}},
-    "plugins.cost_optimization.batched_tool_calls:BatchedToolCalls"
-  ]' \
-  --cwd /path/to/your/project \
-  claude
+  --pluginconfig.server_enabled=true claude
 ```
 
-Agency also supports the OpenCode, Grok, Kimi and Antigravity CLI harnesses.
+Swap `claude` for `codex` to run Codex. Agency also supports the OpenCode, Grok, Kimi and Antigravity CLI harnesses. Your settings, `CLAUDE.md`, MCP servers and `--resume` keep working, and Agency adds no files to your project. See the [interactive quickstart](https://github.com/agency-project/agency/blob/main/docs/guides/interactive-quickstart.md) for more.
+
+### Using the Web UI
+
+Open the Agency Web UI at [localhost:7860](http://localhost:7860/) after launching. It shows the agent overview, traces, system metrics and the plugin menu. Enable the cost optimization plugins from the plugin menu, and turn each one on or off while your agent runs.
+
+### Agent workflow mode (Python API)
+
+To embed Agency in your own agent workflow instead, start from the [Python quickstart example](https://github.com/agency-project/agency/blob/main/examples/quickstart.py):
+
+```bash
+export OPENAI_API_KEY="<YOUR_API_KEY>"
+export OPENAI_MODEL="<YOUR_MODEL_NAME>"
+uv run python examples/quickstart.py
+```
 
 ## How Agency saves
 
@@ -80,6 +82,4 @@ Many agent executions hold onto unneeded context, accumulate redundant tool outp
 | Metadata Assisted Search | Creates filesystem metadata databases to reduce exploratory model calls. |
 | Tool-call batching | Groups independent tool calls into fewer turns. |
 
-Try Agency on your next task and tell us what works. Issues and pull requests are welcome ([CONTRIBUTING.md](https://github.com/agency-project/agency/blob/main/CONTRIBUTING.md)).
-
-[Documentation](https://github.com/agency-project/agency/blob/main/docs/api/index.md) · [Paper](https://arxiv.org/abs/2611.12122) · [Examples](https://github.com/agency-project/agency/blob/main/examples/README.md) · [GitHub](https://github.com/agency-project/agency)
+Try Agency on your next task today and tell us how it works!
