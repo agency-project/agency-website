@@ -76,8 +76,6 @@ Open the Agency Web UI at [localhost:7860](http://localhost:7860/) after launchi
 
 To embed Agency in your own agent workflow instead, see [Agent Workflow Mode](https://github.com/agency-project/agency#agent-workflow-mode-python-api) in the README.
 
-Try Agency on your next task today and tell us how it works!
-
 ## Citation
 
 If you use Agency in your research, please cite [System Optimizations for Cost-Efficient Agent Harnesses](https://arxiv.org/abs/2611.12122):
