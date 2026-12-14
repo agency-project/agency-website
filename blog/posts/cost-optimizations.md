@@ -256,7 +256,7 @@ All five techniques together, on Claude Code, Codex and Basic-full with GPT-6-Lu
 
 ## Try it yourself
 
-`agency claude` and `agency codex` ([#95](https://github.com/agency-project/agency/pull/95)) and the five techniques ([#114](https://github.com/agency-project/agency/pull/114)) are on main. Install the plugins' extra, then list the plugins you want in `--pluginconfig.specs`:
+Install the plugins' extra, then list the plugins you want in `--pluginconfig.specs`:
 
 ```bash
 git clone https://github.com/agency-project/agency && cd agency

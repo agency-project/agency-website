@@ -41,7 +41,7 @@ Real Claude Code and Codex sessions run 2–3× longer than these benchmark task
 
 ## Bring your own agent
 
-Put `agency` in front of the command and work as usual. Claude Code and Codex work today ([#95](https://github.com/agency-project/agency/pull/95)), and you can pair either agent with any model: Claude Code with GPT, Codex with Claude, or your own vLLM server.
+Put `agency` in front of the command and work as usual. Pair Claude Code or Codex with any model: Claude Code with GPT, Codex with Claude, or your own vLLM server.
 
 ```bash
 git clone https://github.com/agency-project/agency.git && cd agency
@@ -59,7 +59,7 @@ uv run agency --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5
 
 Swap `claude` for `codex` to run Codex. Linux only, experimental. Details in the [tutorial](https://github.com/agency-project/agency/blob/main/docs/guides/interactive-quickstart.md).
 
-To turn on the cost savings ([#114](https://github.com/agency-project/agency/pull/114)), install their extra and add one setting that lists the five plugins:
+To turn on the cost savings, install their extra and add one setting that lists the five plugins:
 
 ```bash
 uv sync --locked --python 3.12 --extra cost-optimization
