@@ -1,13 +1,13 @@
 # Agency Can Save You up to 35% of Your Token Bill
 
-Agency provides transparent monitoring and execution controls for agents. Using these controls, we implemented five cost-optimization techniques that reduce end-to-end LLM costs by up to 35% on your existing coding agent setup, without changing the harness or the model you use.
+[Agency](https://github.com/agency-project/agency) provides transparent monitoring and execution controls for agents. Based on these, we implemented five cost-optimization techniques that reduce end-to-end LLM costs by up to 35% on your existing coding agent setup, without changing the harness or the model you use.
 {: .lead }
 
-[Agency](https://github.com/agency-project/agency) is an interposition layer between the LLM backend, the agent harness and the execution environment. Agency runs on your machine and connects your harness to the model and to its tools. This is how the Web UI can show you every model request and tool call, and how Agency applies the cost optimizations you turn on, with no change to the harness or the model. It can run in the background of an interactive agent session, such as Claude Code or Codex, or be embedded in an agentic workflow through a Python API. The techniques are described in our paper, [System Optimizations for Cost-Efficient Agent Harnesses](https://arxiv.org/abs/2611.12122).
+Agency is an interposition layer between the LLM backend, the agent harness and the execution environment. In other words, Agency runs on your machine and connects your harness to the model and to its tools. It can run in the background of an interactive agent session, such as Claude Code or Codex, or be embedded in an agentic workflow through a Python API. The details of these techniques are described in our paper, [System Optimizations for Cost-Efficient Agent Harnesses](https://arxiv.org/abs/2611.12122).
 
-## How much you save
+## How much you can save
 
-We ran Claude Code, Codex and the Agency Native Harness with four models: GPT-6 Luna, GPT-6.1 Sol, Claude Sonnet 5.5 and Claude Opus 5.5. The tasks were 40 from SWE-Bench Verified, 40 from SWE-Bench Pro, 20 from TerminalBench 2, and 100 document retrieval tasks from OfficeQA. The figures below compare the cost of each run with the five techniques on against the same run without them (the baseline).
+We ran Claude Code, Codex and the Agency Native Harness [jerry: describe it briefly] with four models: GPT-6 Luna, GPT-6.1 Sol, Claude Sonnet 5.5 and Claude Opus 5.5. The tasks were 40 from SWE-Bench Verified, 40 from SWE-Bench Pro, 20 from TerminalBench 2, and 100 document retrieval tasks from OfficeQA. The figures below compare the cost of each run with the five techniques on against the same run without them (the baseline).
 
 ### Larger reductions on retrieval tasks with more file reading
 
@@ -15,7 +15,7 @@ Cost drops on every model and task type, and the most on document retrieval task
 
 ![Paper Figure 9: Cost ratio by model and task type](figures/fig9.png)
 
-*Fig. 9. Cost ratio of the combined techniques compared to baseline runs, averaged over Claude Code, Codex and the Agency Native Harness. 0.51 means the run cost 51% of the baseline. The left three columns are coding benchmarks (SWE-bench, SWE-bench Pro, TerminalBench 2); the right four are OfficeQA document retrieval, in a flat directory or a depth-10 directory tree, with descriptive plaintext or random UUID file names.*
+*Fig. 9. Cost with the combined techniques as a fraction of the baseline cost, averaged across harnesses. 0.51 means the cost is 51% of the original price. The left three columns are coding benchmarks (SWE-bench, SWE-bench Pro, Terminal-Bench 2); the right four are document search workload (OfficeQA Pro), in a flat directory or a tree, with original file names or random file names.*
 
 ### Cost drops 20 to 30% per harness
 
@@ -68,7 +68,7 @@ uv run agency --llmconfig.model=<YOUR_MODEL_NAME> --llmconfig.base_url=<YOUR_MOD
   claude
 ```
 
-Agency also supports the OpenCode, Grok, Kimi and Antigravity CLI harnesses. For LLM backends, it supports OpenAI-compatible Chat Completions (including OpenAI, vLLM, LiteLLM and OpenRouter), OpenAI Responses, Anthropic, AWS Bedrock, Google Gemini and Z.ai.
+Agency also supports the OpenCode, Grok, Kimi and Antigravity CLI harnesses.
 
 ## How Agency saves
 
