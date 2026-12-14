@@ -12,7 +12,6 @@ export default defineConfig({
       input: {
         main: page('./index.html'),
         blog: page('./blog/index.html'),
-        costOptimizations: page('./blog/cost-optimizations/index.html'),
         agencyCli: page('./blog/agency-cli/index.html'),
       },
     },

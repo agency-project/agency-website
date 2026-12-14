@@ -88,6 +88,5 @@ Every model call re-sends the whole conversation, so most of a long session's bi
 - **Metadata-Assisted Search** gives the agent a searchable table of its files: one query instead of many searches.
 - **Tool Call Batching** asks the agent to make independent tool calls in one turn.
 
-For how each one works, read the technical post.
 
 Try `agency claude` or `agency codex` on your next task and tell us what works. Issues and pull requests are welcome ([CONTRIBUTING.md](https://github.com/agency-project/agency/blob/main/CONTRIBUTING.md)). If Agency is useful, star the [GitHub repo](https://github.com/agency-project/agency).
