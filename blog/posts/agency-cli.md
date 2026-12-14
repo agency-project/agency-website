@@ -44,7 +44,7 @@ uv sync --locked --python 3.12 --extra cost-optimization
 uv run agency install-harnesses
 ```
 
-### Interactive mode (unmodified harness TUI)
+### Interactive Mode (Unmodified Harness TUI)
 
 Launch your harness wrapped in Agency. For Claude Code:
 
@@ -60,15 +60,9 @@ Swap `claude` for `codex` to run Codex. Agency also supports the OpenCode, Grok,
 
 Open the Agency Web UI at [localhost:7860](http://localhost:7860/) after launching. It shows the agent overview, traces, system metrics and the plugin menu. Enable the cost optimization plugins from the plugin menu, and turn each one on or off while your agent runs.
 
-### Agent workflow mode (Python API)
+### Agent Workflow Mode (Python API)
 
-To embed Agency in your own agent workflow instead, start from the [Python quickstart example](https://github.com/agency-project/agency/blob/main/examples/quickstart.py):
-
-```bash
-export OPENAI_API_KEY="<YOUR_API_KEY>"
-export OPENAI_MODEL="<YOUR_MODEL_NAME>"
-uv run python examples/quickstart.py
-```
+To embed Agency in your own agent workflow instead, see [Agent Workflow Mode](https://github.com/agency-project/agency#agent-workflow-mode-python-api) in the README.
 
 ## How Agency saves
 
