@@ -3,7 +3,7 @@
 Agency provides transparent monitoring and execution controls for agents. Using these controls, we implemented five cost-optimization techniques that reduce end-to-end LLM costs by up to 35% on your existing coding agent setup, without changing the harness or the model you use.
 {: .lead }
 
-[Agency](https://github.com/agency-project/agency) is an interposition layer between the LLM backend, the agent harness and the execution environment. In other words, every request your agent sends to the model, and every tool call it makes, passes through Agency on the way. That lets Agency see and change them, while the harness and the model stay unmodified. It can run in the background of an interactive agent session, such as Claude Code or Codex, or be embedded in an agentic workflow through a Python API. The techniques are described in our paper, [System Optimizations for Cost-Efficient Agent Harnesses](https://arxiv.org/abs/2611.12122).
+[Agency](https://github.com/agency-project/agency) is an interposition layer between the LLM backend, the agent harness and the execution environment. Agency runs on your machine and connects your harness to the model and to its tools. This is how the Web UI can show you every model request and tool call, and how Agency applies the cost optimizations you turn on, with no change to the harness or the model. It can run in the background of an interactive agent session, such as Claude Code or Codex, or be embedded in an agentic workflow through a Python API. The techniques are described in our paper, [System Optimizations for Cost-Efficient Agent Harnesses](https://arxiv.org/abs/2611.12122).
 
 ## How much you save
 
