@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Agency: Bring Your Own Coding Agent, Pay Up to Half as Much | Agency</title>
-<meta name="description" content="Keep using Claude Code or Codex, with any model you like. Agency sits between your agent and the model and cuts the bill: by up to 49% with GPT-6 Luna, and by 23% on average across every agent and model we tested." />
-<meta property="og:title" content="Agency: Bring Your Own Coding Agent, Pay Up to Half as Much" />
-<meta property="og:description" content="Keep using Claude Code or Codex, with any model you like. Agency sits between your agent and the model and cuts the bill: by up to 49% with GPT-6 Luna, and by 23% on average across every agent and model we tested." />
+<title>Agency Can Save You up to 35% of Your Token Bill | Agency</title>
+<meta name="description" content="Agency provides transparent monitoring and execution controls for agents. Using these controls, we implemented five cost-optimization techniques that reduce end-to-end LLM costs by up to 35% on your existing coding agent setup, without changing the harness or the model you use." />
+<meta property="og:title" content="Agency Can Save You up to 35% of Your Token Bill" />
+<meta property="og:description" content="Agency provides transparent monitoring and execution controls for agents. Using these controls, we implemented five cost-optimization techniques that reduce end-to-end LLM costs by up to 35% on your existing coding agent setup, without changing the harness or the model you use." />
 <meta property="og:type" content="article" />
 <link rel="stylesheet" href="/src/blog/blog.css" />
 </head>
@@ -19,59 +19,15 @@
 </div></header>
 <main id="top"><div class="col">
 <p class="kicker"><a href="/blog/">Blog</a> · News · <time datetime="2026-12-13">December 13, 2026</time></p>
-<h1 id="agency-bring-your-own-coding-agent-pay-up-to-half-as-much">Agency: Bring Your Own Coding Agent, Pay Up to Half as Much</h1><p class="lead">Keep using Claude Code or Codex, with any model you like. Agency sits between your agent and the model and cuts the bill: by up to 49% with GPT-6 Luna, and by 23% on average across every agent and model we tested.</p><div class="kpis"><div class="kpi"><b>up to −49%</b><span>cost with GPT-6 Luna, on file-heavy tasks</span></div><div class="kpi"><b>−23%</b><span>average cost, 4 models × 3 agents</span></div><div class="kpi"><b>0</b><span>changes to your agent or model</span></div></div><p><a href="https://github.com/agency-project/agency">Agency</a> is an open-source platform from the <a href="https://sky.cs.berkeley.edu/">UC Berkeley Sky Computing Lab</a> for running, debugging, profiling and controlling AI agents. The savings come from our new paper, <a href="https://arxiv.org/abs/2611.12122">System Optimizations for Cost-Efficient Agent Harnesses</a>.</p><h2 id="how-much-you-save">How much you save</h2><p>We ran Claude Code, Codex and a minimal agent with four models: GPT-6 Luna, GPT-6.1 Sol, Claude Sonnet 5.5 and Claude Opus 5.5. Each ran 100 coding tasks and 100 tasks that dig answers out of a large folder of documents.</p><figure class="wide"><div class="pcard"><span class="tag">Fig. 9</span><a aria-label="Open the full-size figure" class="pzoom" href="/blog/figures/fig9.png"><img alt="Paper Figure 9: Cost ratio by model and task type" class="pfig" src="/blog/figures/fig9.png"/></a></div><figcaption><b>Fig. 9.</b> Cost with Agency as a fraction of the cost without it, averaged over the three agents. 0.51 means you pay 51% of the original bill. No cell goes above 1: every model saves on every kind of task. The left three columns are coding benchmarks (SWE-bench, SWE-bench Pro, Terminal-Bench 2); the right four are document search (OfficeQA Pro), in a flat folder or a nested tree, with readable or random file names.</figcaption></figure><p>Find your model:</p><figure class="wide"><div class="card"><div class="scroll"><table class="dt">
-<thead>
-<tr>
-<th>Your model</th>
-<th class="n">Coding tasks</th>
-<th class="n">Searching through files</th>
-<th class="n">Best case</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>GPT-6 Luna</td>
-<td class="n">4–20% less</td>
-<td class="n">6–49% less</td>
-<td class="n"><strong>−49%</strong></td>
-</tr>
-<tr>
-<td>GPT-6.1 Sol</td>
-<td class="n">6–14% less</td>
-<td class="n">19–41% less</td>
-<td class="n"><strong>−41%</strong></td>
-</tr>
-<tr>
-<td>Claude Sonnet 5.5</td>
-<td class="n">6–11% less</td>
-<td class="n">4–45% less</td>
-<td class="n"><strong>−45%</strong></td>
-</tr>
-<tr>
-<td>Claude Opus 5.5</td>
-<td class="n">5–10% less</td>
-<td class="n">6–42% less</td>
-<td class="n"><strong>−42%</strong></td>
-</tr>
-</tbody>
-</table></div></div></figure><ul>
-<li><strong>Biggest savings when the agent has to hunt for files.</strong> With random file names in nested folders, every model pays 34–49% less.</li>
-<li><strong>Every agent saves.</strong> Codex costs 25% less on average and Claude Code 19% less. Every agent and model pair we tested costs 15–35% less.</li>
-</ul><h2 id="the-longer-the-session-the-more-you-save">The longer the session, the more you save</h2><p>Long sessions are the expensive ones, and that is where Agency saves the most.</p><figure class="wide"><div class="pcard"><span class="tag">Fig. 11</span><a aria-label="Open the full-size figure" class="pzoom" href="/blog/figures/fig11.png"><img alt="Paper Figure 11: Cost ratio by run size, and context growth in one run" class="pfig" src="/blog/figures/fig11.png"/></a></div><figcaption><b>Fig. 11.</b> Left: each square groups runs by length (tokens, across) and tool calls (up); greener means a bigger saving. Runs over 1M tokens cost 33% less, runs under 100K tokens 7% less. A few short runs cost slightly more (red), where there is little to trim. Right: in one coding task, the agent's context ends at 16.3K tokens with Agency, instead of 61.3K without.</figcaption></figure><p>Real Claude Code and Codex sessions run 2–3× longer than these benchmark tasks, so we expect bigger savings in daily use. We haven't measured that yet.</p><h2 id="bring-your-own-agent">Bring your own agent</h2><p>Put <code>agency</code> in front of the command and work as usual. Pair Claude Code or Codex with any model: Claude Code with GPT, Codex with Claude, or your own vLLM server.</p><div class="cpwrap"><button class="copy" data-copy="code1">Copy</button><pre><code class="language-bash" id="code1">git clone https://github.com/agency-project/agency.git &amp;&amp; cd agency
-uv sync --locked --python 3.12
-uv run agency install-harnesses claude_code codex
+<h1 id="agency-can-save-you-up-to-35-of-your-token-bill">Agency Can Save You up to 35% of Your Token Bill</h1><p class="lead">Agency provides transparent monitoring and execution controls for agents. Using these controls, we implemented five cost-optimization techniques that reduce end-to-end LLM costs by up to 35% on your existing coding agent setup, without changing the harness or the model you use.</p><p><a href="https://github.com/agency-project/agency">Agency</a> is an interposition layer between the LLM backend, the agent harness and the execution environment. It can run in the background of an interactive agent session, such as Claude Code or Codex, or be embedded in an agentic workflow through a Python API. The techniques are described in our paper, <a href="https://arxiv.org/abs/2611.12122">System Optimizations for Cost-Efficient Agent Harnesses</a>.</p><h2 id="how-much-you-save">How much you save</h2><p>We ran Claude Code, Codex and a lightweight harness with four models: GPT-6 Luna, GPT-6.1 Sol, Claude Sonnet 5.5 and Claude Opus 5.5. The tasks were 100 coding tasks and 100 tasks that search a large folder of documents for answers. With the combined techniques, every model and harness pair cost 15–35% less than without them.</p><figure class="wide"><div class="pcard"><span class="tag">Fig. 9</span><a aria-label="Open the full-size figure" class="pzoom" href="/blog/figures/fig9.png"><img alt="Paper Figure 9: Cost ratio by model and task type" class="pfig" src="/blog/figures/fig9.png"/></a></div><figcaption><b>Fig. 9.</b> Cost with the combined techniques as a fraction of the baseline cost, averaged across harnesses. 0.51 means you pay 51% of the original bill. No cell goes above 1: every model saves on every kind of task. The left three columns are coding benchmarks (SWE-bench, SWE-bench Pro, Terminal-Bench 2); the right four are document search (OfficeQA Pro), in a flat directory or a tree, with plaintext or random file names.</figcaption></figure><h2 id="the-longer-the-session-the-more-you-save">The longer the session, the more you save</h2><p>Long sessions are the expensive ones, and that is where the techniques save the most.</p><figure class="wide"><div class="pcard"><span class="tag">Fig. 11</span><a aria-label="Open the full-size figure" class="pzoom" href="/blog/figures/fig11.png"><img alt="Paper Figure 11: Cost ratio by run size, and context growth in one run" class="pfig" src="/blog/figures/fig11.png"/></a></div><figcaption><b>Fig. 11.</b> Left: each square groups runs by length (tokens, across) and tool calls (up); greener means a bigger saving. Runs over 1M tokens cost 33% less, runs under 100K tokens 7% less. A few short runs cost slightly more (red), where there is little to trim. Right: in one coding task, the agent's context ends at 16.3K tokens with the techniques, instead of 61.3K without.</figcaption></figure><p>Real-world agent traces are 2 to 3× longer than these benchmark tasks, in both tokens and turns.</p><h2 id="getting-started">Getting started</h2><p>You need Python 3.12+ on Linux, Git, <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, and an API key for your model provider.</p><div class="cpwrap"><button class="copy" data-copy="code1">Copy</button><pre><code class="language-bash" id="code1">git clone https://github.com/agency-project/agency.git &amp;&amp; cd agency
+uv sync --locked --python 3.12 --extra cost-optimization
+uv run agency install-harnesses
 
-export AGENCY_API_KEY_INPUT="your-api-key"
-uv run agency --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5 claude
-</code></pre></div><ul>
-<li><strong>Your setup still works:</strong> settings, <code>CLAUDE.md</code>, MCP servers, saved conversations and <code>--resume</code>.</li>
-<li><strong>Your project stays clean:</strong> Agency adds no files to it.</li>
-<li><strong>You see every step:</strong> a live dashboard at <code>127.0.0.1:7860</code> shows each model request and tool call.</li>
-<li><strong>You pick the model:</strong> OpenAI, Anthropic, Amazon Bedrock or your own vLLM server.</li>
-</ul><p>Swap <code>claude</code> for <code>codex</code> to run Codex. Linux only, experimental. Details in the <a href="https://github.com/agency-project/agency/blob/main/docs/guides/interactive-quickstart.md">tutorial</a>.</p><p>To turn on the cost savings, install their extra with <code>uv sync --locked --python 3.12 --extra cost-optimization</code>. Then use either:</p><ul>
-<li><strong>The dashboard:</strong> start with <code>--pluginconfig.server_enabled=true</code>, open <strong>Plugins</strong> at <code>127.0.0.1:7860</code>, and turn each plugin on or off while your agent runs.</li>
-<li><strong>The command line:</strong> list the plugins when you start.</li>
-</ul><div class="cpwrap"><button class="copy" data-copy="code2">Copy</button><pre><code class="language-bash" id="code2">uv run agency --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5 \
+export AGENCY_API_KEY_INPUT="&lt;YOUR_API_KEY&gt;"
+uv run agency --llmconfig.model=&lt;YOUR_MODEL_NAME&gt; --llmconfig.base_url=&lt;YOUR_MODEL_URL&gt; \
+  --pluginconfig.server_enabled=true \
+  claude
+</code></pre></div><p>Swap <code>claude</code> for <code>codex</code> to run Codex. Agency is fully transparent: your settings, <code>CLAUDE.md</code>, MCP servers and <code>--resume</code> keep working, and Agency adds no files to your project. Details are in the <a href="https://github.com/agency-project/agency/blob/main/docs/guides/interactive-quickstart.md">tutorial</a>.</p><p>Open the Agency Web UI at <a href="http://localhost:7860/">localhost:7860</a>. It shows the agent overview, traces, system metrics and the plugin menu. Enable the cost optimization plugins from the plugin menu, and turn each one on or off while your agent runs.</p><p>To enable them from the command line instead, list them when you launch:</p><div class="cpwrap"><button class="copy" data-copy="code2">Copy</button><pre><code class="language-bash" id="code2">uv run agency --llmconfig.model=&lt;YOUR_MODEL_NAME&gt; --llmconfig.base_url=&lt;YOUR_MODEL_URL&gt; \
   --pluginconfig.specs='[
     "plugins.cost_optimization.tool_output_compaction:ToolOutputCompaction",
     "plugins.cost_optimization.mechanical_compaction:MechanicalCompaction",
@@ -82,13 +38,36 @@ uv run agency --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5
   ]' \
   --cwd /path/to/your/project \
   claude
-</code></pre></div><h2 id="how-agency-saves">How Agency saves</h2><p>Every model call re-sends the whole conversation, so most of a long session's bill goes to re-reading it. Agency makes the agent re-read less, and call tools less often:</p><ul>
-<li><strong>Tool Output Compaction</strong> trims and deduplicates tool output. Agents use only 27% of what their tools return.</li>
-<li><strong>Context Garbage Collection</strong> drops old lines the agent is unlikely to need again, only when that saves money.</li>
-<li><strong>Subtask Stack Machine</strong> folds each finished subtask into a short record.</li>
-<li><strong>Metadata-Assisted Search</strong> gives the agent a searchable table of its files: one query instead of many searches.</li>
-<li><strong>Tool Call Batching</strong> asks the agent to make independent tool calls in one turn.</li>
-</ul><p>Try <code>agency claude</code> or <code>agency codex</code> on your next task and tell us what works. Issues and pull requests are welcome (<a href="https://github.com/agency-project/agency/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>). If Agency is useful, star the <a href="https://github.com/agency-project/agency">GitHub repo</a>.</p>
+</code></pre></div><p>Agency also supports the OpenCode, Grok, Kimi and Antigravity CLI harnesses. For LLM backends, it supports OpenAI-compatible Chat Completions (including OpenAI, vLLM, LiteLLM and OpenRouter), OpenAI Responses, Anthropic, AWS Bedrock, Google Gemini and Z.ai.</p><h2 id="how-agency-saves">How Agency saves</h2><p>Many agent executions hold onto unneeded context, accumulate redundant tool outputs, and spend model calls on work that could be more efficiently handled by the system. The five techniques are implemented within Agency's interposition layer:</p><figure class="wide"><div class="card"><div class="scroll"><table class="dt">
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cross-tool Pointers</td>
+<td>Replaces duplicate lines in tool outputs with references to older outputs in context, and runs basic tool content cleanup.</td>
+</tr>
+<tr>
+<td>Context garbage collection</td>
+<td>Predicts future usage of existing context and prunes useless content line by line.</td>
+</tr>
+<tr>
+<td>Subtask stack machine</td>
+<td>Detects subtasks during agent execution and compacts each one when it finishes.</td>
+</tr>
+<tr>
+<td>Metadata-assisted search</td>
+<td>Creates filesystem metadata databases to reduce exploratory model calls.</td>
+</tr>
+<tr>
+<td>Tool call batching</td>
+<td>Groups independent tool calls into fewer turns.</td>
+</tr>
+</tbody>
+</table></div></div></figure><p>Try Agency on your next task and tell us what works. Issues and pull requests are welcome (<a href="https://github.com/agency-project/agency/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>).</p><p><a href="https://github.com/agency-project/agency/blob/main/docs/api/index.md">Documentation</a> · <a href="https://arxiv.org/abs/2611.12122">Paper</a> · <a href="https://github.com/agency-project/agency/blob/main/examples/README.md">Examples</a> · <a href="https://github.com/agency-project/agency">GitHub</a></p>
 </div></main>
 <footer class="site-foot"><a href="/">Agency</a><a href="/blog/">Blog</a><a href="https://agency-project.github.io/Agency/">Docs</a><a href="https://arxiv.org/abs/2611.12122">Paper</a><a href="https://github.com/agency-project/agency">GitHub</a></footer>
 <script type="module" src="/src/blog/copy.js"></script>

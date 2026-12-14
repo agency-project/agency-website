@@ -11,8 +11,8 @@ Posts show in the order written here.
 
 News, research and how-tos for running AI agents faster and cheaper.
 
-## [Bring your own coding agent, pay up to half as much](/blog/agency-cli/)
+## [Agency can save you up to 35% of your token bill](/blog/agency-cli/)
 
 News · 2026-12-13
 
-Keep using Claude Code or Codex, with any model you like. Agency cuts the bill by up to 49% with GPT-6 Luna, and by 23% on average.
+Agency provides transparent monitoring and execution controls for agents. Its five cost-optimization techniques reduce end-to-end LLM costs by up to 35%, without changing the harness or the model you use.
