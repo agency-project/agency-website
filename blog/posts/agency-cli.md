@@ -32,6 +32,18 @@ Per task, about 80% of tasks cost less with these techniques. The median cost ra
 
 *Fig. 10. Per-task cost ratio distribution, per model and harness. Boxes span the quartiles, with the median as a line; whiskers span the 5th to 95th percentiles.*
 
+## How Agency saves
+
+Many agent executions hold onto unneeded context, accumulate redundant tool outputs, and spend model calls on work that could be more efficiently handled by the system. The five techniques are implemented within Agency:
+
+| Technique | What it does |
+|---|---|
+| Cross Tool-output Pointers | Replaces duplicate lines in tool outputs with references to older outputs in context, and runs basic tool content cleanup. |
+| Context Garbage Collection | Predicts future usage of existing context and prunes useless content line by line. |
+| Subtask Stack Machine | Detects subtasks during agent execution and compacts each one when it finishes. |
+| Metadata Assisted Search | Creates filesystem metadata databases to reduce exploratory model calls. |
+| Tool-call batching | Prompts the model to make independent tool calls together in one turn. |
+
 ## Getting started
 
 ### Installation
@@ -64,16 +76,20 @@ Open the Agency Web UI at [localhost:7860](http://localhost:7860/) after launchi
 
 To embed Agency in your own agent workflow instead, see [Agent Workflow Mode](https://github.com/agency-project/agency#agent-workflow-mode-python-api) in the README.
 
-## How Agency saves
-
-Many agent executions hold onto unneeded context, accumulate redundant tool outputs, and spend model calls on work that could be more efficiently handled by the system. The five techniques are implemented within Agency:
-
-| Technique | What it does |
-|---|---|
-| Cross Tool-output Pointers | Replaces duplicate lines in tool outputs with references to older outputs in context, and runs basic tool content cleanup. |
-| Context Garbage Collection | Predicts future usage of existing context and prunes useless content line by line. |
-| Subtask Stack Machine | Detects subtasks during agent execution and compacts each one when it finishes. |
-| Metadata Assisted Search | Creates filesystem metadata databases to reduce exploratory model calls. |
-| Tool-call batching | Prompts the model to make independent tool calls together in one turn. |
-
 Try Agency on your next task today and tell us how it works!
+
+## Citation
+
+If you use Agency in your research, please cite [System Optimizations for Cost-Efficient Agent Harnesses](https://arxiv.org/abs/2611.12122):
+
+```bibtex
+@misc{agency2026costefficientharnesssystems,
+      title={System Optimizations for Cost-Efficient Agent Harnesses},
+      author={Jongseok Park and Jiaxiang Yu and Eric Zhou and Tony Hong and Sunga Kim and Yusuf Afifi and Ian Wong and Ion Stoica and Alvin Cheung},
+      year={2026},
+      eprint={2611.12122},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2611.12122},
+}
+```
