@@ -256,11 +256,10 @@ All five techniques together, on Claude Code, Codex and Basic-full with GPT-6-Lu
 
 ## Try it yourself
 
-`agency claude` and `agency codex` are on main ([#95](https://github.com/agency-project/agency/pull/95)). The five techniques are plugins in [PR #114](https://github.com/agency-project/agency/pull/114):
+`agency claude` and `agency codex` ([#95](https://github.com/agency-project/agency/pull/95)) and the five techniques ([#114](https://github.com/agency-project/agency/pull/114)) are on main. Install the plugins' extra, then list the plugins you want in `--pluginconfig.specs`:
 
 ```bash
 git clone https://github.com/agency-project/agency && cd agency
-git checkout js_park/policies_and_cost_optimization        # PR #114
 uv sync --locked --python 3.12 --extra cost-optimization
 uv run agency install-harnesses claude_code codex
 export AGENCY_API_KEY_INPUT="your-api-key"

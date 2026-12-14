@@ -59,7 +59,22 @@ uv run agency --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5
 
 Swap `claude` for `codex` to run Codex. Linux only, experimental. Details in the [tutorial](https://github.com/agency-project/agency/blob/main/docs/guides/interactive-quickstart.md).
 
-The cost savings are in review in [PR #114](https://github.com/agency-project/agency/pull/114). Once merged, one setting turns them on in `agency claude` and `agency codex`.
+To turn on the cost savings ([#114](https://github.com/agency-project/agency/pull/114)), install their extra and add one setting that lists the five plugins:
+
+```bash
+uv sync --locked --python 3.12 --extra cost-optimization
+uv run agency --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5 \
+  --pluginconfig.specs='[
+    "plugins.cost_optimization.tool_output_compaction:ToolOutputCompaction",
+    "plugins.cost_optimization.mechanical_compaction:MechanicalCompaction",
+    "plugins.cost_optimization.subtask_compaction:SubtaskCompaction",
+    {"name": "plugins.cost_optimization.filesystem_metadata_index:FilesystemMetadataIndex",
+     "options": {"root": "/path/to/your/project"}},
+    "plugins.cost_optimization.batched_tool_calls:BatchedToolCalls"
+  ]' \
+  --cwd /path/to/your/project \
+  claude
+```
 
 ## How Agency saves
 
