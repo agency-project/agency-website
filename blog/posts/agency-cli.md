@@ -9,6 +9,14 @@ Agency provides transparent monitoring and execution controls for agents. Using 
 
 We ran Claude Code, Codex and the Agency Native Harness with four models: GPT-6 Luna, GPT-6.1 Sol, Claude Sonnet 5.5 and Claude Opus 5.5. The tasks were 40 from SWE-Bench Verified, 40 from SWE-Bench Pro, 20 from TerminalBench 2, and 100 document retrieval tasks from OfficeQA. The figures below compare the cost of each run with the five techniques on against the same run without them (the baseline).
 
+### Larger reductions on retrieval tasks with more file reading
+
+Cost drops on every model and task type, and the most on document retrieval tasks, where the agent reads and searches through many files.
+
+![Paper Figure 9: Cost ratio by model and task type](figures/fig9.png)
+
+*Fig. 9. Cost ratio of the combined techniques compared to baseline runs, averaged over Claude Code, Codex and the Agency Native Harness. 0.51 means the run cost 51% of the baseline. The left three columns are coding benchmarks (SWE-bench, SWE-bench Pro, TerminalBench 2); the right four are OfficeQA document retrieval, in a flat directory or a depth-10 directory tree, with descriptive plaintext or random UUID file names.*
+
 ### Cost drops 20 to 30% per harness
 
 Averaged across all tasks, cost drops 20 to 30% for each harness, and every model and harness pair costs less than its baseline.
@@ -24,14 +32,6 @@ About 80% of tasks cost less with the techniques. The median cost ratio is highe
 *Fig. 10. Cost ratio of each task, for each model and harness. The box spans the quartiles with the median as a line, and the whiskers the 5th and 95th percentiles. Below the dashed line, a task cost less than its baseline.*
 
 Real-world agent traces are 2 to 3× longer than these benchmark tasks, in both tokens and turns.
-
-### Larger reductions on retrieval tasks with more file reading
-
-Cost drops on every model and task type, and the most on document retrieval tasks, where the agent reads and searches through many files.
-
-![Paper Figure 9: Cost ratio by model and task type](figures/fig9.png)
-
-*Fig. 9. Cost ratio of the combined techniques compared to baseline runs, averaged over Claude Code, Codex and the Agency Native Harness. 0.51 means the run cost 51% of the baseline. The left three columns are coding benchmarks (SWE-bench, SWE-bench Pro, TerminalBench 2); the right four are OfficeQA document retrieval, in a flat directory or a depth-10 directory tree, with descriptive plaintext or random UUID file names.*
 
 ## Getting started
 
