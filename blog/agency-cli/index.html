@@ -68,8 +68,10 @@ uv run agency --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5
 <li><strong>Your project stays clean:</strong> Agency adds no files to it.</li>
 <li><strong>You see every step:</strong> a live dashboard at <code>127.0.0.1:7860</code> shows each model request and tool call.</li>
 <li><strong>You pick the model:</strong> OpenAI, Anthropic, Amazon Bedrock or your own vLLM server.</li>
-</ul><p>Swap <code>claude</code> for <code>codex</code> to run Codex. Linux only, experimental. Details in the <a href="https://github.com/agency-project/agency/blob/main/docs/guides/interactive-quickstart.md">tutorial</a>.</p><p>To turn on the cost savings, install their extra and add one setting that lists the five plugins:</p><div class="cpwrap"><button class="copy" data-copy="code2">Copy</button><pre><code class="language-bash" id="code2">uv sync --locked --python 3.12 --extra cost-optimization
-uv run agency --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5 \
+</ul><p>Swap <code>claude</code> for <code>codex</code> to run Codex. Linux only, experimental. Details in the <a href="https://github.com/agency-project/agency/blob/main/docs/guides/interactive-quickstart.md">tutorial</a>.</p><p>To turn on the cost savings, install their extra with <code>uv sync --locked --python 3.12 --extra cost-optimization</code>. Then use either:</p><ul>
+<li><strong>The dashboard:</strong> start with <code>--pluginconfig.server_enabled=true</code>, open <strong>Plugins</strong> at <code>127.0.0.1:7860</code>, and turn each plugin on or off while your agent runs.</li>
+<li><strong>The command line:</strong> list the plugins when you start.</li>
+</ul><div class="cpwrap"><button class="copy" data-copy="code2">Copy</button><pre><code class="language-bash" id="code2">uv run agency --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5 \
   --pluginconfig.specs='[
     "plugins.cost_optimization.tool_output_compaction:ToolOutputCompaction",
     "plugins.cost_optimization.mechanical_compaction:MechanicalCompaction",

@@ -256,14 +256,30 @@ All five techniques together, on Claude Code, Codex and Basic-full with GPT-6-Lu
 
 ## Try it yourself
 
-Install the plugins' extra, then list the plugins you want in `--pluginconfig.specs`:
+Install Agency with the plugins' extra:
 
 ```bash
 git clone https://github.com/agency-project/agency && cd agency
 uv sync --locked --python 3.12 --extra cost-optimization
 uv run agency install-harnesses claude_code codex
 export AGENCY_API_KEY_INPUT="your-api-key"
+```
 
+**From the dashboard.** Start your agent with the plugin control server on:
+
+```bash
+uv run agency \
+  --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5 \
+  --pluginconfig.server_enabled=true \
+  --cwd /path/to/your/project \
+  claude
+```
+
+Open the dashboard at `http://127.0.0.1:7860` and go to **Plugins**. Pick your agent, then turn each plugin on or off while it runs, and choose whether a change applies to this run only or to later runs too. Give Metadata-Assisted Search your project folder as its `root` option.
+
+**From the command line.** Or list the plugins when you start:
+
+```bash
 uv run agency \
   --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5 \
   --pluginconfig.specs='[

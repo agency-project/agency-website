@@ -133,12 +133,16 @@
 <li><strong>Future models.</strong> Information-recovery steps and prompt-based turn reduction may behave differently on future models.</li>
 <li><strong>Hindsight.</strong> The observations are measured in hindsight, so the savings they show are upper bounds; the evaluation results are a proof-of-concept baseline.</li>
 <li><strong>Short benchmarks.</strong> Benchmark traces are 2–3× shorter than real-world traces in tokens and turns, which leaves fewer opportunities for the techniques.</li>
-</ul><h2 id="try-it-yourself">Try it yourself</h2><p>Install the plugins' extra, then list the plugins you want in <code>--pluginconfig.specs</code>:</p><div class="cpwrap"><button class="copy" data-copy="code1">Copy</button><pre><code class="language-bash" id="code1">git clone https://github.com/agency-project/agency &amp;&amp; cd agency
+</ul><h2 id="try-it-yourself">Try it yourself</h2><p>Install Agency with the plugins' extra:</p><div class="cpwrap"><button class="copy" data-copy="code1">Copy</button><pre><code class="language-bash" id="code1">git clone https://github.com/agency-project/agency &amp;&amp; cd agency
 uv sync --locked --python 3.12 --extra cost-optimization
 uv run agency install-harnesses claude_code codex
 export AGENCY_API_KEY_INPUT="your-api-key"
-
-uv run agency \
+</code></pre></div><p><strong>From the dashboard.</strong> Start your agent with the plugin control server on:</p><div class="cpwrap"><button class="copy" data-copy="code2">Copy</button><pre><code class="language-bash" id="code2">uv run agency \
+  --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5 \
+  --pluginconfig.server_enabled=true \
+  --cwd /path/to/your/project \
+  claude
+</code></pre></div><p>Open the dashboard at <code>http://127.0.0.1:7860</code> and go to <strong>Plugins</strong>. Pick your agent, then turn each plugin on or off while it runs, and choose whether a change applies to this run only or to later runs too. Give Metadata-Assisted Search your project folder as its <code>root</code> option.</p><p><strong>From the command line.</strong> Or list the plugins when you start:</p><div class="cpwrap"><button class="copy" data-copy="code3">Copy</button><pre><code class="language-bash" id="code3">uv run agency \
   --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5 \
   --pluginconfig.specs='[
     "plugins.cost_optimization.tool_output_compaction:ToolOutputCompaction",
@@ -150,7 +154,7 @@ uv run agency \
   ]' \
   --cwd /path/to/your/project \
   claude
-</code></pre></div><p>Swap <code>claude</code> for <code>codex</code> to use Codex. In the code, Context Garbage Collection is <code>mechanical_compaction</code>, and the Metadata-Assisted Search plugin indexes Python and Go code.</p><h2 id="citation">Citation</h2><div class="cpwrap"><button class="copy" data-copy="code2">Copy</button><pre><code class="language-bibtex" id="code2">@article{park2026agency,
+</code></pre></div><p>Swap <code>claude</code> for <code>codex</code> to use Codex. In the code, Context Garbage Collection is <code>mechanical_compaction</code>, and the Metadata-Assisted Search plugin indexes Python and Go code.</p><h2 id="citation">Citation</h2><div class="cpwrap"><button class="copy" data-copy="code4">Copy</button><pre><code class="language-bibtex" id="code4">@article{park2026agency,
   title   = {System Optimizations for Cost-Efficient Agent Harnesses},
   author  = {Park, Jongseok and Yu, Jiaxiang and Zhou, Eric and Hong, Tony and Kim, Sunga
              and Afifi, Yusuf and Wong, Ian and Stoica, Ion and Cheung, Alvin},

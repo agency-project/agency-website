@@ -59,10 +59,12 @@ uv run agency --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5
 
 Swap `claude` for `codex` to run Codex. Linux only, experimental. Details in the [tutorial](https://github.com/agency-project/agency/blob/main/docs/guides/interactive-quickstart.md).
 
-To turn on the cost savings, install their extra and add one setting that lists the five plugins:
+To turn on the cost savings, install their extra with `uv sync --locked --python 3.12 --extra cost-optimization`. Then use either:
+
+- **The dashboard:** start with `--pluginconfig.server_enabled=true`, open **Plugins** at `127.0.0.1:7860`, and turn each plugin on or off while your agent runs.
+- **The command line:** list the plugins when you start.
 
 ```bash
-uv sync --locked --python 3.12 --extra cost-optimization
 uv run agency --llmconfig.provider=anthropic --llmconfig.model=claude-sonnet-5-5 \
   --pluginconfig.specs='[
     "plugins.cost_optimization.tool_output_compaction:ToolOutputCompaction",
