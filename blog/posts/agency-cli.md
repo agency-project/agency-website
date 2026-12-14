@@ -66,7 +66,7 @@ Many agent executions hold onto unneeded context, accumulate redundant tool outp
 
 | Technique | What it does |
 |---|---|
-| Cross-tool Pointers | Replaces duplicate lines in tool outputs with references to older outputs in context, and runs basic tool content cleanup. |
+| Tool output compaction | Replaces duplicate lines in tool outputs with references to older outputs in context, and runs basic tool content cleanup. |
 | Context garbage collection | Predicts future usage of existing context and prunes useless content line by line. |
 | Subtask stack machine | Detects subtasks during agent execution and compacts each one when it finishes. |
 | Metadata-assisted search | Creates filesystem metadata databases to reduce exploratory model calls. |
