@@ -9,7 +9,7 @@ Posts show in the order written here.
 
 # Blog
 
-## [Agency Can Save You up to 35% of Your Token Bill](/blog/agency-cli/)
+## [Save Your Token Bill with Agency](/blog/agency-cli/)
 
 News · 2026-12-13
 

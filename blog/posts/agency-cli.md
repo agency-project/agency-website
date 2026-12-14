@@ -1,4 +1,4 @@
-# Agency Can Save You up to 35% of Your Token Bill
+# Save Your Token Bill with Agency
 
 [Agency](https://github.com/agency-project/agency) provides transparent monitoring and execution controls for agents. It runs on your machine and connects your harness to the model and to its tools. You can use it in two modes: **Interactive Mode**, where Agency runs in the background of an unmodified harness, such as Claude Code or Codex, in your terminal; or **Agent Workflow Mode**, where you embed Agency in your own agentic workflow using its Python API.
 
