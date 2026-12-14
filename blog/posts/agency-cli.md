@@ -25,7 +25,7 @@ Averaged across all tasks, cost drops 20 to 30% for each harness, and every mode
 
 *Fig. 8. Cost ratio (bars) of the combined techniques compared to baseline runs, for each model and harness, averaged across tasks. A ratio of 0.75 means the run cost 75% of the baseline. Cost ratios are 0.65 to 0.85 of the baselines. The dots show the accuracy ratio. Basic-full is the Agency Native Harness, anonymized for the paper.*
 
-About 80% of tasks cost less with the techniques. The median cost ratio is higher than the average, so the savings are concentrated in the more expensive, longer tasks with more tool calls.
+About 80% of tasks cost less with the techniques. Long agentic sessions are often the more expensive ones, and we also find that this is where these techniques save the most: the median cost ratio is higher than the average, so the savings are concentrated in the longer tasks with more tool calls.
 
 ![Paper Figure 10: Per-task cost ratio distribution per model and harness](figures/fig10.png)
 
