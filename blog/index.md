@@ -2,16 +2,14 @@
 The blog's front page. Edit this file, then run scripts/build-blog.sh to regenerate blog/index.html.
 
 The first "#" line is the page heading; *stars* make the italic part.
-The paragraph under it is the subtitle.
+An optional paragraph under it is the subtitle.
 Each post is a "##" link to the post, then a line "Kind · YYYY-MM-DD", then its summary.
 Posts show in the order written here.
 -->
 
-# Notes from *the Agency team.*
+# Blog
 
-News, research and how-tos for running AI agents faster and cheaper.
-
-## [Agency can save you up to 35% of your token bill](/blog/agency-cli/)
+## [Agency Can Save You up to 35% of Your Token Bill](/blog/agency-cli/)
 
 News · 2026-12-13
 
