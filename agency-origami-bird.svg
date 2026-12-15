@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="584" viewBox="12 36 704 584" fill="none">
+<defs>
+<linearGradient id="rear" x1="280" y1="505" x2="360" y2="568" gradientUnits="userSpaceOnUse"><stop stop-color="#09324F"/><stop offset="1" stop-color="#031C32"/></linearGradient>
+<linearGradient id="tail" x1="230" y1="396" x2="104" y2="543" gradientUnits="userSpaceOnUse"><stop stop-color="#063569"/><stop offset="1" stop-color="#073B7D"/></linearGradient>
+<linearGradient id="lower" x1="277" y1="392" x2="295" y2="523" gradientUnits="userSpaceOnUse"><stop stop-color="#073C72"/><stop offset="1" stop-color="#006CA8"/></linearGradient>
+<linearGradient id="underwing" x1="125" y1="138" x2="289" y2="366" gradientUnits="userSpaceOnUse"><stop stop-color="#063A79"/><stop offset="1" stop-color="#052B54"/></linearGradient>
+<linearGradient id="wing" x1="196" y1="107" x2="331" y2="326" gradientUnits="userSpaceOnUse"><stop stop-color="#2CA7F8"/><stop offset="1" stop-color="#159DEE"/></linearGradient>
+<linearGradient id="neck" x1="512" y1="236" x2="527" y2="402" gradientUnits="userSpaceOnUse"><stop stop-color="#0066FF"/><stop offset="1" stop-color="#004AF1"/></linearGradient>
+<linearGradient id="neckfold" x1="570" y1="258" x2="529" y2="385" gradientUnits="userSpaceOnUse"><stop stop-color="#004AB5"/><stop offset="1" stop-color="#062A64"/></linearGradient>
+<linearGradient id="beak" x1="580" y1="216" x2="662" y2="267" gradientUnits="userSpaceOnUse"><stop stop-color="#0068FF"/><stop offset="1" stop-color="#0348DF"/></linearGradient>
+<linearGradient id="bodytop" x1="415" y1="235" x2="441" y2="407" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#E1F1FB"/></linearGradient>
+<linearGradient id="bodybottom" x1="364" y1="343" x2="398" y2="515" gradientUnits="userSpaceOnUse"><stop stop-color="#B5DDF8"/><stop offset="1" stop-color="#C7E6FC"/></linearGradient>
+</defs>
+<g stroke="#061827" stroke-linejoin="round" stroke-linecap="round">
+<path id="RearFold" d="M218 607L281 507L514 425Z" fill="url(#rear)" stroke-width="8"/>
+<path id="Tail" d="M26 554L240 388L259 488Z" fill="url(#tail)" stroke-width="14"/>
+<path id="LowerFold" d="M240 388L360 337L274 552Z" fill="url(#lower)" stroke-width="15"/>
+<path id="Underwing" d="M48 54L360 337L240 388Z" fill="url(#underwing)" stroke-width="17"/>
+<path id="Wing" d="M48 54L416 204L360 337Z" fill="url(#wing)" stroke-width="17"/>
+<path id="Neck" d="M445 270L565 201L514 425Z" fill="url(#neck)" stroke-width="16"/>
+<path id="NeckFold" d="M565 201L592 275L514 425Z" fill="url(#neckfold)" stroke-width="14"/>
+<path id="Beak" d="M565 201L703 248L592 275Z" fill="url(#beak)" stroke-width="14"/>
+<path id="HeadFold" d="M571 244L582 268L561 273Z" fill="#2B92EF" stroke-width="5"/>
+<path id="BodyTop" d="M416 205L360 337L514 425Z" fill="url(#bodytop)" stroke="none"/>
+<path id="BodyBottom" d="M360 337L274 552L514 425Z" fill="url(#bodybottom)" stroke="none"/>
+<path id="BodyOutline" d="M416 205L274 552L514 425Z" fill="none" stroke-width="15"/>
+</g></svg>

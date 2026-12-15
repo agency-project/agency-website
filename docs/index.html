@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentation | Agency</title>
+    <meta name="description" content="Install Agency, launch a coding agent from the CLI or Python, and inspect a run in the profiler." />
+    <script type="module" src="/src/reading.tsx"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="site-header" data-section="docs"></div>
+    <main id="main" class="reading-content docs" tabindex="-1">
+      <h1>Agency documentation</h1>
+      <p>Agency runs between your agent harness, its model, and its tools. You can inspect an interactive coding session or embed Agency in a Python workflow.</p>
+      <nav aria-label="Documentation sections">
+        <a href="#getting-started">Installation</a>
+        <a href="#interactive-mode-unmodified-harness-tui">CLI</a>
+        <a href="#agent-workflow-mode-python-api">Python</a>
+        <a href="#using-the-web-ui">Web UI</a>
+        <a href="#support-list">Compatibility</a>
+        <a href="#reference">Reference</a>
+      </nav>
+
+      <h2 id="getting-started">Getting started</h2>
+      <p id="requirements">You’ll need Linux, Python 3.12 or later, Git, <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener noreferrer">uv ↗</a>, and an API key for your model provider.</p>
+      <h3 id="installation">Install from source</h3>
+      <div class="cpwrap">
+        <button type="button" class="copy" data-copy="install">Copy</button>
+        <pre><code id="install">git clone https://github.com/agency-project/agency.git
+cd agency
+uv sync --locked --python 3.12
+uv run agency install-harnesses</code></pre>
+      </div>
+
+      <h2 id="interactive-mode-unmodified-harness-tui">Run an interactive CLI</h2>
+      <p>Replace the key, model name, and provider URL with your settings. Use <code>claude</code> for Claude Code or change the last argument to <code>codex</code> for Codex.</p>
+      <div class="cpwrap">
+        <button type="button" class="copy" data-copy="cli">Copy</button>
+        <pre><code id="cli">export AGENCY_API_KEY_INPUT="&lt;YOUR_API_KEY&gt;"
+uv run agency --llmconfig.model="&lt;YOUR_MODEL_NAME&gt;" \
+  --llmconfig.base_url="&lt;YOUR_MODEL_URL&gt;" claude</code></pre>
+      </div>
+
+      <h2 id="agent-workflow-mode-python-api">Run a Python workflow</h2>
+      <p>For the native quickstart, start Docker or Podman and set the credentials for your OpenAI model. Run the example from the repository root.</p>
+      <div class="cpwrap">
+        <button type="button" class="copy" data-copy="python">Copy</button>
+        <pre><code id="python">export OPENAI_API_KEY="your-api-key"
+export OPENAI_MODEL="your-model-name"
+AGENCY_PROFILE=1 AGENCY_PROFILE_SCOPE=workload \
+  uv run python examples/quickstart.py --webui</code></pre>
+      </div>
+
+      <h2 id="using-the-web-ui">Inspect the run</h2>
+      <p>Open <a href="http://localhost:7860/" target="_blank" rel="noopener noreferrer">localhost:7860 ↗</a> while Agency is running. The Web UI shows agent activity, traces, system metrics, and plugin controls.</p>
+      <img src="/src/agency-trajectory.webp" width="1280" height="720" loading="lazy" alt="Agency profiler showing a run timeline and resource usage" />
+      <p>See <a href="/blog/agency-cli/#what-your-agent-is-doing-wrong">how the five cost optimizations work</a> or explore the <a href="/?view=research#results">benchmark results</a>.</p>
+
+      <h2 id="support-list">Compatibility</h2>
+      <dl>
+        <dt>Harnesses</dt>
+        <dd>Claude Code, Codex, OpenCode, Grok, Kimi, Antigravity CLI, and the Agency native harness.</dd>
+        <dt>Models</dt>
+        <dd>OpenAI-compatible Chat Completions, OpenAI Responses, Anthropic, AWS Bedrock, Google Gemini, and Z.ai.</dd>
+        <dt>Environments</dt>
+        <dd>Docker, Podman, chroot, and the local host for interactive sessions. The chroot sandbox requires passwordless root access.</dd>
+      </dl>
+
+      <h2 id="reference">Reference</h2>
+      <nav aria-label="Guides and reference">
+        <a href="/#how">Architecture</a>
+        <a href="/#product">Profiler views</a>
+        <a href="/blog/agency-cli/#citation">Citation</a>
+        <a href="https://github.com/agency-project/agency/blob/main/docs/getting-started.md" target="_blank" rel="noopener noreferrer">Full setup guide ↗</a>
+        <a href="https://github.com/agency-project/agency/tree/main/docs/api" target="_blank" rel="noopener noreferrer">API reference ↗</a>
+        <a href="https://github.com/agency-project/agency/tree/main/examples" target="_blank" rel="noopener noreferrer">Examples ↗</a>
+        <a href="https://agency-project.github.io/Agency/" target="_blank" rel="noopener noreferrer">Project documentation ↗</a>
+      </nav>
+    </main>
+    <footer class="reading-footer">
+      <a href="/">Agency</a>
+      <a href="/blog/">Blogs</a>
+      <a href="/?view=research">Research</a>
+      <a href="https://github.com/agency-project/agency" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </footer>
+  </body>
+</html>

@@ -55,9 +55,9 @@ function Workflow() {
             <h3>{step.title}</h3>
             <p>{step.detail}</p>
             <div className="text-links">
-              <a href={source + 'docs/guides/profiling/live-trajectory.md'}>Runner and prerequisites ↗</a>
-              <a href={source + 'examples/12_swebench_live.py'}>Runner source ↗</a>
-              {stepIndex === 2 && <a href={paperPage(18)}>Batching prompt · Appendix C ↗</a>}
+              <a target="_blank" rel="noopener noreferrer" href={source + 'docs/guides/profiling/live-trajectory.md'}>Runner and prerequisites ↗</a>
+              <a target="_blank" rel="noopener noreferrer" href={source + 'examples/12_swebench_live.py'}>Runner source ↗</a>
+              {stepIndex === 2 && <a target="_blank" rel="noopener noreferrer" href={paperPage(18)}>Batching prompt · Appendix C ↗</a>}
             </div>
           </div>
           <CodeBlock key={step.label} command={step.command} />
@@ -66,12 +66,12 @@ function Workflow() {
       <div className="split-layout demo-evidence">
         <figure className="product-shot">
           <img src={criticalPath} width="2680" height="782" loading="lazy" alt="Agency Critical Path view with an execution timeline and model, tool, and process activity" />
-          <figcaption><a href={source + 'docs/guides/profiling/critical-path.md'}>Agency Critical Path view ↗</a> · Product screenshot from the public repository</figcaption>
+          <figcaption><a target="_blank" rel="noopener noreferrer" href={source + 'docs/guides/profiling/critical-path.md'}>Agency Critical Path view ↗</a> · Product screenshot from the public repository</figcaption>
         </figure>
         <div>
           <h3>Read token savings alongside task outcomes</h3>
           <p>In one SWE-bench Pro task from the paper, both Basic-full/Luna runs passed. With the combined techniques, the final context was 16.3K tokens versus 61.3K at baseline. Total prompt tokens fell from 4.0M to 2.6M.</p>
-          <a href={paperPage(9)}>See the recorded comparison · Figure 11 ↗</a>
+          <a target="_blank" rel="noopener noreferrer" href={paperPage(9)}>See the recorded comparison · Figure 11 ↗</a>
         </div>
       </div>
     </section>
@@ -90,7 +90,7 @@ function Compatibility() {
         <div><dt>Model backends</dt><dd>OpenAI Chat Completions and Responses, Anthropic, Amazon Bedrock, and OpenAI-compatible endpoints such as vLLM.</dd></div>
         <div><dt>Execution</dt><dd>Linux x86-64 with a local Docker or Podman engine. External harnesses require compatible binaries and sandbox dependencies.</dd></div>
       </dl>
-      <p className="section-note">Integration with existing Claude Code and Codex CLI sessions is experimental. Python-driven sandbox runs provide the most complete profiling and controls. <a href={source + 'docs/guides/configuration.md#agent-harnesses'}>Check configuration and harness requirements ↗</a></p>
+      <p className="section-note">Integration with existing Claude Code and Codex CLI sessions is experimental. Python-driven sandbox runs provide the most complete profiling and controls. <a target="_blank" rel="noopener noreferrer" href={source + 'docs/guides/configuration.md#agent-harnesses'}>Check configuration and harness requirements ↗</a></p>
     </section>
   )
 }
@@ -118,7 +118,7 @@ function Observations() {
       <div className="split-layout observations">
         <ol className="editorial-list">
           {observations.map(({ title, text, ref, page }) => (
-            <li key={title}><h3>{title}</h3><p>{text}</p><a href={paperPage(page)}>{ref} ↗</a></li>
+            <li key={title}><h3>{title}</h3><p>{text}</p><a target="_blank" rel="noopener noreferrer" href={paperPage(page)}>{ref} ↗</a></li>
           ))}
         </ol>
         <figure className="data-panel">
@@ -131,7 +131,7 @@ function Observations() {
             { name: '128–256K', value: 70, display: '70%' },
             { name: 'Over 256K', value: 73, display: '73%' },
           ]} />
-          <figcaption><a href={paperPage(3)}>Source · Figure 2 ↗</a></figcaption>
+          <figcaption><a target="_blank" rel="noopener noreferrer" href={paperPage(3)}>Source · Figure 2 ↗</a></figcaption>
         </figure>
       </div>
     </section>
@@ -167,7 +167,7 @@ function Architecture() {
           <div className="architecture-node backend-node"><p className="node-label">Inference</p><h3>LLM backend</h3><p>Hosted or compatible local endpoint</p></div>
         </div>
         <div className="architecture-hooks"><strong>User-defined hooks</strong><p>Intervene at selected points in execution. The public API includes message-block patches and tool or syscall policy hooks, with coverage that varies by harness.</p></div>
-        <figcaption><a href={paperPage(6)}>Architecture adapted from Figure 7 ↗</a> <a href={source + 'docs/architecture/index.md'}>Public architecture docs ↗</a></figcaption>
+        <figcaption><a target="_blank" rel="noopener noreferrer" href={paperPage(6)}>Architecture adapted from Figure 7 ↗</a> <a target="_blank" rel="noopener noreferrer" href={source + 'docs/architecture/index.md'}>Public architecture docs ↗</a></figcaption>
       </figure>
     </section>
   )
@@ -191,14 +191,14 @@ function Optimizations() {
                   <p>{mechanism}</p>
                   <p><strong>{result}</strong></p>
                   <p className="availability">{availability}</p>
-                  <a href={paperPage(page)}>Read the method ↗</a>
+                  <a target="_blank" rel="noopener noreferrer" href={paperPage(page)}>Read the method ↗</a>
                 </div>
               </details>
             ))}
           </div>
         ))}
       </div>
-      <p className="section-note">Explore the public <a href={source + 'examples/13_context_manipulation.py'}>context-patching example</a> or the paper’s <a href={paperPage(10)}>individual technique ablations in Table 4</a>.</p>
+      <p className="section-note">Explore the public <a target="_blank" rel="noopener noreferrer" href={source + 'examples/13_context_manipulation.py'}>context-patching example</a> or the paper’s <a target="_blank" rel="noopener noreferrer" href={paperPage(10)}>individual technique ablations in Table 4</a>.</p>
     </section>
   )
 }
@@ -224,7 +224,7 @@ function Results() {
             { name: 'OpenAI Codex', value: 75, display: '0.75×' },
             { name: 'Claude Code', value: 81, display: '0.81×' },
           ]} />
-          <figcaption><a href={paperPage(8)}>Source · §5.2 and Figure 8 ↗</a></figcaption>
+          <figcaption><a target="_blank" rel="noopener noreferrer" href={paperPage(8)}>Source · §5.2 and Figure 8 ↗</a></figcaption>
         </figure>
         <div className="results-context">
           <h3>Retrieval saw the largest savings</h3>
@@ -237,7 +237,7 @@ function Results() {
               ['OfficeQA Pro', '0.50–0.96×'],
             ].map(([name, value]) => <tr key={name}><th scope="row">{name}</th><td>{value}</td></tr>)}</tbody>
           </table>
-          <p className="section-note"><a href={paperPage(8)}>Figure 9 ↗</a> · Range across models and, for OfficeQA Pro, corpus layouts. Each cell averages across harnesses.</p>
+          <p className="section-note"><a target="_blank" rel="noopener noreferrer" href={paperPage(8)}>Figure 9 ↗</a> · Range across models and, for OfficeQA Pro, corpus layouts. Each cell averages across harnesses.</p>
         </div>
       </div>
       <div className="ablation-results">
@@ -253,12 +253,12 @@ function Results() {
             ['Tool Call Batching', 'Coding', '1.02×'],
           ].map(([name, workload, ratio]) => <tr key={name}><th scope="row">{name}</th><td>{workload}</td><td>{ratio}</td></tr>)}</tbody>
         </table>
-        <p><a href={paperPage(10)}>Table 4 · Tokens, steps, and cost ↗</a></p>
+        <p><a target="_blank" rel="noopener noreferrer" href={paperPage(10)}>Table 4 · Tokens, steps, and cost ↗</a></p>
       </div>
       <div className="benchmark-note">
         <h3>Accuracy and task-level variation</h3>
         <p>Accuracy ratios were 0.98× for Sol, 0.97× for Sonnet, 0.99× for Opus, and 0.93× for Luna. The paper traces some Luna failures to its use of the SQLite index on OfficeQA. Across models, 17–29% of individual tasks cost more after optimization. The benchmark traces were shorter than the public traces in the cost analysis. Savings depend on the workload, model, and pricing assumptions.</p>
-        <a href={paperPage(9)}>Task-level distributions · Figure 10 ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href={paperPage(9)}>Task-level distributions · Figure 10 ↗</a>
       </div>
     </section>
   )
@@ -280,7 +280,7 @@ function UseCases() {
         {useCases.map(({ title, problem, example, link, label }) => (
           <article key={title}>
             <div><h3>{title}</h3><p>{problem}</p></div>
-            <div><p>{example}</p><a href={link}>{label} ↗</a></div>
+            <div><p>{example}</p><a target="_blank" rel="noopener noreferrer" href={link}>{label} ↗</a></div>
           </article>
         ))}
       </div>
@@ -300,7 +300,7 @@ function Quickstart() {
         <div><h3>Configure and launch</h3><CodeBlock command={firstRun} /></div>
       </div>
       <p>Open <code>http://localhost:7860/profiler</code> while the example runs. The included native agent writes a small Python function and tests it with assertions. Allow time for the first container pull. Model requests use your API account.</p>
-      <a href={source + 'docs/getting-started.md'}>Read the full setup guide ↗</a>
+      <a target="_blank" rel="noopener noreferrer" href={source + 'docs/getting-started.md'}>Read the full setup guide ↗</a>
     </section>
   )
 }
@@ -314,7 +314,7 @@ export function ResearchSections() {
         <p>Explore the trace analysis, experimental optimizations, and detailed benchmark results behind Agency.</p>
         <nav aria-label="Research sections">
           <a href="#why">Observations</a><a href="#workflow">Codex workflow</a><a href="#architecture">Architecture</a>
-          <a href="#optimizations">Optimizations</a><a href="#results">Results</a><a href={paper}>Read the preprint ↗</a>
+          <a href="#optimizations">Optimizations</a><a href="#results">Results</a><a target="_blank" rel="noopener noreferrer" href={paper}>Read the preprint ↗</a>
         </nav>
       </header>
       <Observations />
@@ -340,11 +340,11 @@ export function ResearchFooter() {
           <p className="affiliations">¹ University of California, Berkeley · ² Northwestern University · ³ University of Illinois at Urbana-Champaign</p>
         </div>
         <nav aria-label="Research and community" className="text-links">
-          <a href={paper}>Read the paper ↗</a>
-          <a href={repository}>GitHub ↗</a>
-          <a href={docs}>Documentation ↗</a>
-          <a href={source + 'examples/README.md'}>Examples ↗</a>
-          <a href={repository + '/blob/main/CONTRIBUTING.md'}>Contribute ↗</a>
+          <a target="_blank" rel="noopener noreferrer" href={paper}>Read the paper ↗</a>
+          <a target="_blank" rel="noopener noreferrer" href={repository}>GitHub ↗</a>
+          <a href={docs}>Documentation</a>
+          <a target="_blank" rel="noopener noreferrer" href={source + 'examples/README.md'}>Examples ↗</a>
+          <a target="_blank" rel="noopener noreferrer" href={repository + '/blob/main/CONTRIBUTING.md'}>Contribute ↗</a>
         </nav>
       </section>
     </footer>

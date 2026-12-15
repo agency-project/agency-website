@@ -1,5 +1,5 @@
 export const repository = 'https://github.com/agency-project/agency'
-export const docs = 'https://agency-project.github.io/Agency/'
+export const docs = '/docs/'
 export const source = repository + '/blob/ac43098beb3496d169679f440a7cf4308acb85bd/'
 export const paper = 'https://arxiv.org/abs/2611.12122'
 export const paperPage = (page: number) => 'https://arxiv.org/pdf/2611.12122#page=' + page

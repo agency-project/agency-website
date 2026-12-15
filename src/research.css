@@ -1,16 +1,3 @@
-.skip-link {
-  position: absolute;
-  z-index: 2;
-  inset: 1rem auto auto 1rem;
-  padding: .65rem 1rem;
-  transform: translateY(-200%);
-  border-radius: .4rem;
-  background: var(--accent);
-  color: var(--background);
-}
-
-.skip-link:focus { transform: none; }
-
 .research-content a {
   color: #bdd7ff;
   text-decoration: underline;
