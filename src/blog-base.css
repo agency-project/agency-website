@@ -1,0 +1,121 @@
+
+:root {
+  color-scheme: dark;
+  --header-height: 6rem;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  --background: #090e1c;
+  --text: #f4f6fb;
+  --muted: #a5b1c5;
+  --accent: #f5a524;
+  --edge: #304058;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle, #182238 0.75px, transparent 0.85px) 0 0 / 24px 24px, var(--background);
+  color: var(--text);
+}
+
+#site-header { display: contents; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  min-height: var(--header-height);
+  padding-inline: max(clamp(1.25rem, 4vw, 4rem), (100% - 86rem) / 2);
+  background: color-mix(in srgb, var(--background) 94%, transparent);
+  backdrop-filter: blur(12px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wordmark, .site-header nav {
+  display: flex;
+  align-items: center;
+}
+
+.wordmark {
+  gap: 0.6rem;
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.wordmark-logo {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 38px;
+  height: 36px;
+  overflow: hidden;
+}
+
+/* Frame the bird inside the transparent padding of the supplied PNG. */
+.wordmark-logo img {
+  position: absolute;
+  top: -9px;
+  left: -17px;
+  width: 73px;
+  max-width: none;
+  height: auto;
+}
+
+.site-header .brand-nav {
+  gap: clamp(.75rem, 2.2vw, 2rem);
+  justify-content: flex-end;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.site-header nav a {
+  display: flex;
+  gap: .35rem;
+  min-height: 44px;
+  align-items: center;
+}
+
+.site-header nav a img {
+  filter: brightness(0) invert(.77);
+}
+
+.site-header nav a:is(:hover, :focus-visible) img {
+  filter: brightness(0) invert(1);
+}
+
+.site-header nav a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--text);
+}
+
+.site-header nav a[aria-current] {
+  text-decoration: underline var(--accent) 2px;
+  text-underline-offset: .4em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 5;
+  top: 1rem;
+  left: 1rem;
+  padding: .65rem 1rem;
+  border-radius: .4rem;
+  background: var(--accent);
+  color: var(--background);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+@media (max-width: 38rem) {
+  :root { --header-height: 4.5rem; }
+  .site-header { gap: .5rem; padding-inline: clamp(.6rem, 3vw, 1.25rem); }
+  .wordmark > span:last-child, .site-header .docs-icon { display: none; }
+  .site-header .brand-nav { gap: clamp(.6rem, 3.5vw, 1.25rem); font-size: clamp(.8rem, 3.6vw, .95rem); }
+}

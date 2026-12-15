@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cut Your Coding Agent's Cost by Up to 35% | Agency</title>
+    <meta name="description" content="Coding agents waste tokens on repeated output, dead context and needless model calls. Agency fixes five of these and cuts cost 15 to 35% across Claude Code, Codex and four models." />
+    <meta property="og:title" content="Cut Your Coding Agent's Cost by Up to 35%" />
+    <meta property="og:description" content="Coding agents waste tokens on repeated output, dead context and needless model calls. Agency fixes five of these and cuts cost 15 to 35% across Claude Code, Codex and four models." />
+    <meta property="og:type" content="article" />
+    <link rel="stylesheet" href="/src/blog-article.css" />
+    <script type="module" src="/src/reading.tsx"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="site-header" data-section="article"></div>
+    <main id="main" class="reading-content" tabindex="-1">
+      <p class="kicker"><a href="/blog/">Blogs</a> · News · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <h1 id="cut-agent-costs">Cut Your Coding Agent's Cost by Up to 35%</h1>
+      <p>Your coding agent is wasting tokens. It re-reads output it has already seen, carries context it will never use again, and spends model calls on work a simple local lookup could do, like finding the right file. Every turn re-sends the full context, so you pay for each wasted line again on every turn after it. The longer the session, the more that waste costs.</p>
+      <p>We fixed five of these problems in <a target="_blank" rel="noopener noreferrer" href="https://github.com/agency-project/agency">Agency</a>, an interposition layer that runs on your machine between your harness, the model and its tools. Agency sees every model call and tool call your agent makes, and controls how each one runs. That is where we implemented the optimizations, and they are mechanical: none of them calls another LLM, so they add no model cost of their own.</p>
+      <p>Across Claude Code, Codex and four models, cost dropped 15 to 35%, and three of the four models kept 97 to 99% of their baseline accuracy.</p>
+      <blockquote>
+        <p><strong>No need to change your workflow.</strong> Keep the harness, model, settings and <code>CLAUDE.md</code> you already use. If you work in an interactive CLI like Claude Code or Codex, Agency runs behind it in your terminal. If you orchestrate agents in your own workflow, you embed Agency through its Python API.</p>
+      </blockquote>
+
+      <h2 id="what-your-agent-is-doing-wrong">What your agent is doing wrong, and how we fixed it</h2>
+      <p>Take the most common loop in a coding session: the agent edits a line, then re-reads the file to check it. Most edit tools only report that the edit applied, so to see the change in place, and to make sure it did not break the code around it, the agent reads the whole file again.</p>
+      <figure class="wide rr" aria-label="Example: after a one-line edit, re-reading a 1,753-line file returns 1,753 lines without Agency and 3 lines with Agency.">
+        <div class="rr-card">
+          <div class="rr-top">
+            <div class="rr-step"><span class="rr-n">1</span><div><b>The agent edits one line</b><span class="rr-file">investigator.js · line 485</span></div></div>
+            <div class="rr-diff">
+              <div class="rr-del"><span class="rr-sign">−</span><code>…Compare Runs&lt;/a&gt;';</code></div>
+              <div class="rr-add"><span class="rr-sign">+</span><code>…Compare Runs&lt;/a&gt;<mark>&lt;a href="/plugins" …&gt;Plugins&lt;/a&gt;</mark>';</code></div>
+            </div>
+          </div>
+
+          <div class="rr-step rr-step2"><span class="rr-n">2</span><div><b>Then it re-reads the file to check its work</b><span class="rr-file">The read result is appended to the agent&#39;s context</span></div></div>
+          <div class="rr-cmp">
+            <div class="rr-without">
+              <div class="rr-head"><span>Without Agency</span><strong>+1,753 lines</strong></div>
+              <div class="cx">
+                <div class="cx-bar">Context <em>sent to the model on every turn</em></div>
+                <ol class="cx-msgs">
+                  <li class="cx-old"><span class="cx-role">user</span><span>Add a Plugins link next to Compare Runs.</span></li>
+                  <li class="cx-old"><span class="cx-role">assistant</span><code>Edit(investigator.js, line 485)</code></li>
+                  <li class="cx-old"><span class="cx-role">tool_result</span><span>Edit applied.</span></li>
+                  <li class="cx-old"><span class="cx-role">assistant</span><code>Read(investigator.js)</code></li>
+                  <li class="cx-new"><div class="cx-new-head"><span class="cx-role">tool_result</span><code>Read(investigator.js)</code></div>
+                    <div class="cx-body" aria-hidden="true">
+                      <div class="rr-bars"><i style="width:52%;margin-left:0%"></i><i style="width:66%;margin-left:3%"></i><i style="width:56%;margin-left:3%"></i><i style="width:44%;margin-left:0%"></i></div>
+                      <div class="rr-note">Lines 1–484, already in context</div>
+                      <div class="rr-hit"><span class="rr-ln">485</span><code>&lt;a href="/plugins"&gt;Plugins&lt;/a&gt;</code></div>
+                      <div class="rr-bars"><i style="width:36%;margin-left:0%"></i><i style="width:64%;margin-left:3%"></i><i style="width:54%;margin-left:3%"></i><i style="width:70%;margin-left:6%"></i><i style="width:40%;margin-left:3%"></i><i style="width:30%;margin-left:0%"></i></div>
+                      <div class="rr-note">Lines 486–1753, already in context</div>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div class="rr-arrow" aria-hidden="true"><svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h42M36 4l8 8-8 8"/></svg></div>
+            <div class="rr-with">
+              <div class="rr-head"><span>With Agency</span><strong>+3 lines</strong></div>
+              <div class="cx">
+                <div class="cx-bar">Context <em>sent to the model on every turn</em></div>
+                <ol class="cx-msgs">
+                  <li class="cx-old"><span class="cx-role">user</span><span>Add a Plugins link next to Compare Runs.</span></li>
+                  <li class="cx-old"><span class="cx-role">assistant</span><code>Edit(investigator.js, line 485)</code></li>
+                  <li class="cx-old"><span class="cx-role">tool_result</span><span>Edit applied.</span></li>
+                  <li class="cx-old"><span class="cx-role">assistant</span><code>Read(investigator.js)</code></li>
+                  <li class="cx-new"><div class="cx-new-head"><span class="cx-role">tool_result</span><code>Read(investigator.js)</code></div>
+                    <ol class="cx-out cx-body">
+                      <li class="cx-ptr"><span class="rr-ln">1</span><span>[Lines 1–484 of investigator.js unchanged from first read]</span></li>
+                      <li class="cx-hl"><span class="rr-ln">2</span><code>&lt;a href="/plugins"&gt;Plugins&lt;/a&gt;</code></li>
+                      <li class="cx-ptr"><span class="rr-ln">3</span><span>[Lines 486–1753 of investigator.js unchanged from first read]</span></li>
+                    </ol>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <div class="rr-pay"><strong>99.8% fewer lines</strong><span>on this read, and every turn after it re-sends 3 lines instead of 1,753.</span></div>
+        </div>
+
+      </figure>
+      <p>That fix is <strong>Cross Tool-output Pointers</strong>: anything the agent has already read comes back as a pointer to the earlier read, so only what changed is new.</p>
+      <p>Here are the other problems your agent runs into, and how Agency solves them.</p>
+      <div class="pf">
+        <div class="pf-card">
+          <span class="pf-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></span>
+          <div>
+            <p class="pf-prob">It holds on to context it won&#39;t use again.</p>
+            <p class="pf-why">Old file reads and command output stay in context long after they stop mattering.</p>
+            <p class="pf-fix"><span class="pf-lbl">The fix</span><strong>Context Garbage Collection</strong> predicts which context will be needed later and prunes the rest, line by line.</p>
+          </div>
+        </div>
+        <div class="pf-card">
+          <span class="pf-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+          <div>
+            <p class="pf-prob">It keeps the full trail of finished subtasks.</p>
+            <p class="pf-why">Once a subtask is done, the steps it took to get there are mostly dead weight.</p>
+            <p class="pf-fix"><span class="pf-lbl">The fix</span><strong>Subtask Stack Machine</strong> detects subtasks as the agent works and compacts each one when it finishes.</p>
+          </div>
+        </div>
+        <div class="pf-card">
+          <span class="pf-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v3"/><path d="M3 7v10a2 2 0 0 0 2 2h6"/><circle cx="17" cy="17" r="3"/><path d="m21 21-1.8-1.8"/></svg></span>
+          <div>
+            <p class="pf-prob">It explores the filesystem one model call at a time.</p>
+            <p class="pf-why">Finding the right file can take many rounds of listing and searching.</p>
+            <p class="pf-fix"><span class="pf-lbl">The fix</span><strong>Metadata Assisted Search</strong> builds filesystem metadata databases, so the agent finds files with fewer exploratory calls.</p>
+          </div>
+        </div>
+        <div class="pf-card">
+          <span class="pf-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M4 17h13M13 13l4 4-4 4"/></svg></span>
+          <div>
+            <p class="pf-prob">It makes one tool call per turn when it could make several.</p>
+            <p class="pf-why">Every extra turn re-sends the whole context.</p>
+            <p class="pf-fix"><span class="pf-lbl">The fix</span><strong>Tool-call batching</strong> prompts the model to make independent tool calls together in one turn.</p>
+          </div>
+        </div>
+      </div>
+      <p>All five run inside Agency as mechanical, system-level methods. No second LLM is involved, and nothing changes in your harness or model. The details are in our paper, <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2611.12122">System Optimizations for Cost-Efficient Agent Harnesses</a>.</p>
+
+      <h2 id="results">Results</h2>
+      <p>We ran Claude Code, Codex and the Agency Native Harness (Agency's own lightweight harness, with minimal tools) with four models: GPT-6-Luna, GPT-6.1-Sol, Claude Sonnet-5.5 and Claude Opus-5.5. The tasks were 40 from SWE-Bench Verified, 40 from SWE-Bench Pro, 20 from TerminalBench 2, and 100 document retrieval tasks from OfficeQA. Every figure below compares runs with all five optimizations on against the same runs with none of them (the baseline). A cost ratio of 0.65 means the run cost 65% of the baseline.</p>
+
+      <h3 id="every-harness-costs-less">Every harness and model costs less</h3>
+      <p>Averaged across all tasks, cost drops about 20 to 30% for each harness, and every model and harness pair costs less than its baseline. Cost ratios range from 0.65 to 0.85. Accuracy does not take a major hit: averaged over all tasks, it stays at 0.97 of baseline (the dots in Fig. 1).</p>
+      <figure class="wide">
+        <div class="pcard"><span class="tag">Fig. 1</span><a target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 at full size" class="pzoom" href="/blog/figures/fig8.png"><img alt="Cost ratio per model and harness, averaged across tasks" class="pfig" src="/blog/figures/fig8.png" width="1800" height="824" loading="lazy" /></a></div>
+        <figcaption><b>Fig. 1.</b> All five optimizations on vs. baseline: cost ratio (bars) and accuracy ratio (dots), per model and harness, averaged across tasks. Basic-full is the Agency Native Harness, anonymized for the paper.</figcaption>
+      </figure>
+
+      <h3 id="biggest-savings-on-long-sessions">The longest, most expensive sessions save the most</h3>
+      <p>About 80% of tasks cost less with the fixes on. The median cost ratio is higher than the average in Fig. 1, which means the savings are concentrated in longer tasks with more tool calls. Those are the sessions that cost the most, and they are where waste piles up.</p>
+      <figure class="wide">
+        <div class="pcard"><span class="tag">Fig. 2</span><a target="_blank" rel="noopener noreferrer" aria-label="Open Figure 2 at full size" class="pzoom" href="/blog/figures/fig10.png"><img alt="Per-task cost ratio distribution per model and harness" class="pfig" src="/blog/figures/fig10.png" width="1801" height="822" loading="lazy" /></a></div>
+        <figcaption><b>Fig. 2.</b> All five optimizations on vs. baseline: per-task cost ratio distribution, per model and harness. Boxes span the quartiles, with the median as a line; whiskers span the 5th to 95th percentiles.</figcaption>
+      </figure>
+
+      <h3 id="biggest-savings-on-retrieval">File-heavy retrieval saves even more</h3>
+      <p>Cost drops on every model and task type, and most on retrieval tasks that read many files. In Fig. 3, the left three columns are the coding benchmarks (SWE-Bench Verified, SWE-Bench Pro, TerminalBench 2). The right four are OfficeQA in four directory layouts: a flat directory or a depth-10 directory tree, with descriptive plain-text or random UUID file names. Each cell is averaged over Claude Code, Codex and the Agency Native Harness.</p>
+      <figure class="wide">
+        <div class="pcard"><span class="tag">Fig. 3</span><a target="_blank" rel="noopener noreferrer" aria-label="Open Figure 3 at full size" class="pzoom" href="/blog/figures/fig9.png"><img alt="Cost ratio by model and task type" class="pfig" src="/blog/figures/fig9.png" width="1800" height="680" loading="lazy" /></a></div>
+        <figcaption><b>Fig. 3.</b> All five optimizations on vs. baseline: cost ratio per model and task, averaged across harnesses.</figcaption>
+      </figure>
+
+      <h2 id="try-it-yourself">Try it yourself</h2>
+      <p>Agency runs on your machine. Use it in <strong>Interactive Mode</strong>, where it runs behind an unmodified Claude Code or Codex in your terminal, or in <strong>Agent Workflow Mode</strong>, where you embed it in your own agent through its Python API.</p>
+      <h3 id="installation">Installation</h3>
+      <p>You need Python 3.12+ on Linux, Git, <a target="_blank" rel="noopener noreferrer" href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, and an API key for your model provider.</p>
+      <div class="cpwrap"><button type="button" class="copy" data-copy="code1">Copy</button>
+        <pre><code class="language-bash" id="code1">git clone https://github.com/agency-project/agency.git &amp;&amp; cd agency
+uv sync --locked --python 3.12 --extra cost-optimization
+uv run agency install-harnesses
+</code></pre>
+      </div>
+      <h3 id="interactive-mode-unmodified-harness-tui">Interactive Mode (Unmodified Harness TUI)</h3>
+      <p>Launch your harness wrapped in Agency. For Claude Code:</p>
+      <div class="cpwrap"><button type="button" class="copy" data-copy="code2">Copy</button>
+        <pre><code class="language-bash" id="code2">export AGENCY_API_KEY_INPUT="&lt;YOUR_API_KEY&gt;"
+uv run agency --llmconfig.model=&lt;YOUR_MODEL_NAME&gt; --llmconfig.base_url=&lt;YOUR_MODEL_URL&gt; \
+  --pluginconfig.server_enabled=true claude
+</code></pre>
+      </div>
+      <p>Swap <code>claude</code> for <code>codex</code>, <code>grok</code>, <code>kimi</code> or <code>opencode</code> to run those CLIs. Your settings, <code>CLAUDE.md</code>, MCP servers and <code>--resume</code> keep working, and Agency adds no files to your project. See the <a target="_blank" rel="noopener noreferrer" href="https://github.com/agency-project/agency/blob/main/docs/guides/interactive-quickstart.md">interactive quickstart</a> for more.</p>
+      <h3 id="using-the-web-ui">Using the Web UI</h3>
+      <p>Open the Agency Web UI at <a target="_blank" rel="noopener noreferrer" href="http://localhost:7860/">localhost:7860</a> after launching. It shows the agent overview, traces, system metrics and the plugin menu. Enable the cost optimization plugins from the plugin menu, and turn each one on or off while your agent runs. When you turn on Metadata Assisted Search, set its <code>root</code> option to your project folder.</p>
+      <h3 id="agent-workflow-mode-python-api">Agent Workflow Mode (Python API)</h3>
+      <p>To embed Agency in your own agent workflow instead, see <a target="_blank" rel="noopener noreferrer" href="https://github.com/agency-project/agency#agent-workflow-mode-python-api">Agent Workflow Mode</a> in the README.</p>
+      <h2 id="citation">Citation</h2>
+      <p>If you use Agency in your research, please cite <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2611.12122">System Optimizations for Cost-Efficient Agent Harnesses</a>:</p>
+      <div class="cpwrap"><button type="button" class="copy" data-copy="code3">Copy</button>
+        <pre><code class="language-bibtex" id="code3">@misc{agency2026costefficientharnesssystems,
+      title={System Optimizations for Cost-Efficient Agent Harnesses},
+      author={Jongseok Park and Jiaxiang Yu and Eric Zhou and Tony Hong and Sunga Kim and Yusuf Afifi and Ian Wong and Ion Stoica and Alvin Cheung},
+      year={2026},
+      eprint={2611.12122},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2611.12122},
+}
+</code></pre>
+      </div>
+    </main>
+    <footer class="reading-footer">
+      <a href="/">Agency</a>
+      <a href="https://agency-project.github.io/Agency/">Docs</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2611.12122">Paper</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://github.com/agency-project/agency">GitHub</a>
+    </footer>
+  </body>
+</html>
