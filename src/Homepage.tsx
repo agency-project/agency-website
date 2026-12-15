@@ -31,7 +31,7 @@ export function Homepage() {
           Agency
         </a>
         <nav aria-label="Main navigation">
-          <a href="https://agency-project.github.io/Agency/docs/getting-started.html">Get started</a><a href={docs}>Docs</a><a href="https://agency-project.github.io/Agency/docs/api/">API</a><a className="agency-github-link" href={repository} aria-label="GitHub" title="GitHub"><img src={githubIcon} alt="" width="24" height="24" /></a>
+          <a href="https://agency-project.github.io/Agency/docs/getting-started.html">Get started</a><a href={docs}>Docs</a><a href="https://agency-project.github.io/Agency/docs/api/">API</a><a href="/blog/">Blog</a><a className="agency-github-link" href={repository} aria-label="GitHub" title="GitHub"><img src={githubIcon} alt="" width="24" height="24" /></a>
         </nav>
       </header>
       <main id="agency-main">
