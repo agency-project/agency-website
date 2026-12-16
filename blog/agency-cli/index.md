@@ -9,9 +9,9 @@ summary: "Run your coding agent, such as Claude Code or Codex, through Agency an
 
 Your coding agent is wasting tokens. It re-reads output it has already seen, carries context it will never use again, and spends model calls on work a simple local lookup could do, like finding the right file. Every turn re-sends the full context, so you pay for each wasted line again on every turn after it. The longer the session, the more that waste costs.
 
-We fixed five of these problems in [Agency](https://github.com/agency-project/agency), an interposition layer that runs on your machine between your harness, the model and its tools. Agency sees every model call and tool call your agent makes, and controls how each one runs. That is where we implemented the optimizations, and they are mechanical: none of them calls another LLM, so they add no model cost of their own.
+We fixed these problems in [Agency](https://github.com/agency-project/agency), an interposition layer that runs on your machine between your harness, the model and its tools. Agency sees every model call and tool call your agent makes, and controls how each one runs. That is where we implemented the optimizations, and they are mechanical: none of them calls another LLM, so they add no model cost of their own.
 
-Across Claude Code, Codex and four models, cost dropped 15 to 35%, and three of the four models kept 97 to 99% of their baseline accuracy.
+Across Claude Code, Codex and four models, cost dropped up to 50%, and three of the four models kept 97 to 99% of their baseline accuracy.
 
 > **No need to change your workflow.** Keep the harness, model, settings and `CLAUDE.md` you already use. If you work in an interactive CLI like Claude Code or Codex, Agency runs behind it in your terminal. If you orchestrate agents in your own workflow, you embed Agency through its Python API.
 
@@ -40,7 +40,7 @@ We ran Claude Code, Codex and the Agency Native Harness (Agency's own lightweigh
 
 ### Every harness and model costs less <!-- #every-harness-costs-less -->
 
-Averaged across all tasks, cost drops about 20 to 30% for each harness, and every model and harness pair costs less than its baseline. Cost ratios range from 0.65 to 0.85. Accuracy does not take a major hit: averaged over all tasks, it stays at 0.97 of baseline (the dots in Fig. 1).
+Averaged across all tasks, cost drops about 20 to 50% for each harness, and every model and harness pair costs less than its baseline. Cost ratios range from 0.65 to 0.85. Accuracy does not take a major hit: averaged over all tasks, it stays at 0.97 of baseline (the dots in Fig. 1).
 
 ![Cost ratio per model and harness, averaged across tasks](/blog/figures/fig8.png "All five optimizations on vs. baseline: cost ratio (bars) and accuracy ratio (dots), per model and harness, averaged across tasks. Basic-full is the Agency Native Harness, anonymized for the paper.")
 
@@ -62,7 +62,7 @@ Agency runs on your machine. Use it in **Interactive Mode**, where it runs behin
 
 ### Installation
 
-You need Python 3.12+ on Linux, Git, [uv](https://docs.astral.sh/uv/getting-started/installation/), and an API key for your model provider.
+You need Python 3.12+ on Linux, Git, [uv](https://docs.astral.sh/uv/getting-started/installation/), and an API key for your model provider. We are currently working on an OSX release.
 
 ```bash
 git clone https://github.com/agency-project/agency.git && cd agency
