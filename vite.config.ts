@@ -1,6 +1,7 @@
 import { defineConfig, type Connect } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { agencyPost } from './blog/agency-cli/render.ts'
 
 const sections = ['blog', 'blog/agency-cli']
 
@@ -18,6 +19,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    agencyPost,
     {
       name: 'directory-redirects',
       configureServer(server) { server.middlewares.use(directoryRedirect) },

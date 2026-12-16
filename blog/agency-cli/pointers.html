@@ -1,0 +1,58 @@
+<figure class="wide rr" aria-label="Example: after a one-line edit, re-reading a 1,753-line file returns 1,753 lines without Agency and 3 lines with Agency.">
+  <div class="rr-card">
+    <div class="rr-top">
+      <div class="rr-step"><span class="rr-n">1</span><div><b>The agent edits one line</b><span class="rr-file">investigator.js · line 485</span></div></div>
+      <div class="rr-diff">
+        <div class="rr-del"><span class="rr-sign">−</span><code>…Compare Runs&lt;/a&gt;';</code></div>
+        <div class="rr-add"><span class="rr-sign">+</span><code>…Compare Runs&lt;/a&gt;<mark>&lt;a href="/plugins" …&gt;Plugins&lt;/a&gt;</mark>';</code></div>
+      </div>
+    </div>
+
+    <div class="rr-step rr-step2"><span class="rr-n">2</span><div><b>Then it re-reads the file to check its work</b><span class="rr-file">The read result is appended to the agent&#39;s context</span></div></div>
+    <div class="rr-cmp">
+      <div class="rr-without">
+        <div class="rr-head"><span>Without Agency</span><strong>+1,753 lines</strong></div>
+        <div class="cx">
+          <div class="cx-bar">Context <em>sent to the model on every turn</em></div>
+          <ol class="cx-msgs">
+            <li class="cx-old"><span class="cx-role">user</span><span>Add a Plugins link next to Compare Runs.</span></li>
+            <li class="cx-old"><span class="cx-role">assistant</span><code>Edit(investigator.js, line 485)</code></li>
+            <li class="cx-old"><span class="cx-role">tool_result</span><span>Edit applied.</span></li>
+            <li class="cx-old"><span class="cx-role">assistant</span><code>Read(investigator.js)</code></li>
+            <li class="cx-new"><div class="cx-new-head"><span class="cx-role">tool_result</span><code>Read(investigator.js)</code></div>
+              <div class="cx-body" aria-hidden="true">
+                <div class="rr-bars"><i style="width:52%;margin-left:0%"></i><i style="width:66%;margin-left:3%"></i><i style="width:56%;margin-left:3%"></i><i style="width:44%;margin-left:0%"></i></div>
+                <div class="rr-note">Lines 1–484, already in context</div>
+                <div class="rr-hit"><span class="rr-ln">485</span><code>&lt;a href="/plugins"&gt;Plugins&lt;/a&gt;</code></div>
+                <div class="rr-bars"><i style="width:36%;margin-left:0%"></i><i style="width:64%;margin-left:3%"></i><i style="width:54%;margin-left:3%"></i><i style="width:70%;margin-left:6%"></i><i style="width:40%;margin-left:3%"></i><i style="width:30%;margin-left:0%"></i></div>
+                <div class="rr-note">Lines 486–1753, already in context</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div class="rr-arrow" aria-hidden="true"><svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h42M36 4l8 8-8 8"/></svg></div>
+      <div class="rr-with">
+        <div class="rr-head"><span>With Agency</span><strong>+3 lines</strong></div>
+        <div class="cx">
+          <div class="cx-bar">Context <em>sent to the model on every turn</em></div>
+          <ol class="cx-msgs">
+            <li class="cx-old"><span class="cx-role">user</span><span>Add a Plugins link next to Compare Runs.</span></li>
+            <li class="cx-old"><span class="cx-role">assistant</span><code>Edit(investigator.js, line 485)</code></li>
+            <li class="cx-old"><span class="cx-role">tool_result</span><span>Edit applied.</span></li>
+            <li class="cx-old"><span class="cx-role">assistant</span><code>Read(investigator.js)</code></li>
+            <li class="cx-new"><div class="cx-new-head"><span class="cx-role">tool_result</span><code>Read(investigator.js)</code></div>
+              <ol class="cx-out cx-body">
+                <li class="cx-ptr"><span class="rr-ln">1</span><span>[Lines 1–484 of investigator.js unchanged from first read]</span></li>
+                <li class="cx-hl"><span class="rr-ln">2</span><code>&lt;a href="/plugins"&gt;Plugins&lt;/a&gt;</code></li>
+                <li class="cx-ptr"><span class="rr-ln">3</span><span>[Lines 486–1753 of investigator.js unchanged from first read]</span></li>
+              </ol>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="rr-pay"><strong>99.8% fewer lines</strong><span>on this read, and every turn after it re-sends 3 lines instead of 1,753.</span></div>
+  </div>
+
+</figure>
