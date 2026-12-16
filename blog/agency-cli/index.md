@@ -32,7 +32,7 @@ Here are the other problems your agent runs into, and how Agency solves them.
 | It explores the filesystem one model call at a time. | Finding the right file can take many rounds of listing and searching. | **Metadata Assisted Search** builds filesystem metadata databases, so the agent finds files with fewer exploratory calls. |
 | It makes one tool call per turn when it could make several. | Every extra turn re-sends the whole context. | **Tool-call batching** prompts the model to make independent tool calls together in one turn. |
 
-All five run inside Agency as mechanical, system-level methods. No second LLM is involved, and nothing changes in your harness or model. The details are in our paper, [System Optimizations for Cost-Efficient Agent Harnesses](https://arxiv.org/abs/2611.12122).
+All five run inside Agency as mechanical, system-level methods. The details are in our paper, [System Optimizations for Cost-Efficient Agent Harnesses](https://arxiv.org/abs/2611.12122).
 
 ## Results
 
